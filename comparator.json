@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA388277.abundancyNum_rat_and_a388277_iff",
+    "OeisA388277.two_three_closed_crystal_and_extensions",
+    "OeisA388277.crystal_counterexamples_complete",
+    "OeisA388277.not_all_a388277_dvd_three",
+    "OeisA388277.a388277_squarefree_and_prime_pow_iff",
+    "OeisA388277.divisorSum_prime_pow_factorization_bound",
+    "OeisA388277.a388277_three_dvd_biprime_iff",
+    "OeisA388277.a388277_non3_biprime_obstructions",
+    "OeisA388277.abundancyDom_and_a388277_s_unit_finite",
+    "OeisA388277.odd_abundancyDom_doubling_transfer",
+    "OeisA388277.abundancyDom_and_a388277_density_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

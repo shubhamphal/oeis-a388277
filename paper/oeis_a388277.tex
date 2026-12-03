@@ -1,0 +1,661 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leanid}[1]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}}}
+\newcommand{\leandecl}[2]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}} (\texttt{\#L#2})}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title[Counterexamples, Classification, and Density Zero for OEIS A388277]{Counterexamples, Diophantine Classification, and Quantitative Density Zero for OEIS A388277}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 11A25; Secondary 11N37, 11D61, 11N25.}
+\keywords{Sum of divisors, divisor function, abundancy index, abundancy numerator, cyclotomic factorizations, Lifting-the-Exponent lemma, S-unit finiteness, Mertens theorems, Turan--Kubilius inequality, natural density, OEIS A388277}
+
+\begin{document}
+
+\begin{abstract}
+For a positive integer $n$, let $\tau(n)$ denote the number of positive divisors of $n$, let $\sigma(n)$ denote the sum of positive divisors of $n$, and let $\mathrm{num}(n) = \sigma(n) / \gcd(n, \sigma(n))$ and $\mathrm{den}(n) = n / \gcd(n, \sigma(n))$ denote the numerator and denominator of the reduced abundancy ratio $\sigma(n) / n$. OEIS sequence A388277, introduced by Antti Karttunen on September 21, 2025, consists of all odd positive integers $k$ such that $\tau(2k) \ge \mathrm{num}(2k)$, equivalently $\sigma(2k) \le \tau(2k) \gcd(2k, \sigma(2k))$. Every one of the $177$ terms of A388277 below $10^{12}$ (computed by Giovanni Resta, beginning $3, 117, 135, 585, 819, 1485, \ldots$ and ending with $a(177) = 951090265125$) is divisible by $3$, and on November 30, 2026 Antti Karttunen conjectured that all terms of A388277 are multiples of $3$, alongside companion questions on the least non-multiple of $3$ and on whether odd integers $k > 1$ satisfying $\tau(k) \ge \mathrm{num}(k)$ form a subsequence of A388277.
+
+We disprove Karttunen's conjecture by introducing $\{2, 3\}$-closed cyclotomic abundancy crystals and constructing explicit odd counterexamples in both residue classes coprime to $6$. Our smallest example is the $12$-prime $35$-digit integer $k_0 = 5^3 \cdot 7^6 \cdot 11^2 \cdot 13^3 \cdot 17^2 \cdot 19 \cdot 29^2 \cdot 67 \cdot 109 \cdot 263^2 \cdot 307 \cdot 4733 = 13251004376149173877215157354043875 \equiv 1 \pmod 6$, for which $\tau(2 k_0) = 580608$, $\mathrm{num}(2 k_0) = 165888$, $\tau(2 k_0) / \mathrm{num}(2 k_0) = 7 / 2$, and $\tau(k_0) / \mathrm{num}(k_0) = 21 / 8 > 1$ (so $k_0$ is simultaneously a non-multiple of $3$ in the undoubled odd sequence A388269). We also prove a general spare-denominator prime extension law producing five $13$-prime counterexamples $k_0 q$ for $q \in \{41, 173, 811, 1051, 1217\}$, an independent $15$-prime $46$-digit crystal $k_1 \equiv 1 \pmod 6$ that satisfies $\tau(2 k_1) / \mathrm{num}(2 k_1) = 9 / 8 > 1$ while failing $\tau(k_1) \ge \mathrm{num}(k_1)$ with $\tau(k_1) / \mathrm{num}(k_1) = 27 / 32 < 1$, and a $21$-prime $78$-digit crystal $k_2 \equiv 5 \pmod 6$ with $\tau(2 k_2) / \mathrm{num}(2 k_2) = 245 / 24 > 10$. Complementing these constructions, we explain the scarcity of small counterexamples and establish the global structure of A388277: (i) $k = 3$ is the unique squarefree term and unique prime-power term of A388277, $\{117, 135\}$ are the unique multiples of $3$ in A388277 with two distinct prime factors, and no non-multiple of $3$ of the form $p q^b$, $p^a q$, or $p^2 q^b$ ($5 \le p < q$ prime, $a, b \ge 1$) lies in A388277; (ii) a universal Lifting-the-Exponent bound $q^{v_q(\sigma(p^e))} \le \max(p + 1, p^{q-1})(e + 1)$ for all distinct primes $p \ne q$ yields effective $S$-unit finiteness for both A388268 and A388277; (iii) every non-square odd $k$ with $\tau(k) \ge \mathrm{num}(k)$, and every odd $k$ with $\tau(k) \ge \mathrm{num}(k)$ and $v_3(\sigma(k)) < v_3(k)$, belongs to A388277, with failure characterized solely by odd squares satisfying $v_3(k) \le v_3(\sigma(k))$ and $2 \tau(k) < 3 \, \mathrm{num}(k)$; and (iv) an unconditional elementary Mertens and Tur\'an--Kubilius sieve establishes $|\{n \le X : \mathrm{num}(n) \le \tau(n)\}| \le C X / \log \log X$ and $|\{k \le X : k \in \mathrm{A388277}\}| \le C X / \log \log X$ for all $X \ge 16$, proving that both sequences have asymptotic natural density zero. All definitions, lemmas, and theorems are formalized and mechanically verified in Lean 4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Abundancy-numerator dominance and Karttunen's conjecture}
+
+For each positive integer $n \ge 1$, let $\tau(n) = \sum_{d \mid n} 1$ and $\sigma(n) = \sum_{d \mid n} d$ denote the classical divisor-counting and sum-of-divisors functions (OEIS A000005 \cite{SloaneA000005} and A000203 \cite{SloaneA000203}). Writing the abundancy index $I(n) = \sigma(n) / n$ \cite{Laatsch1986} in lowest terms using $g(n) = \gcd(n, \sigma(n))$ (OEIS A009194 \cite{WilsonA009194}), we set
+\[
+\mathrm{num}(n) = \frac{\sigma(n)}{\gcd(n, \sigma(n))}, \qquad \mathrm{den}(n) = \frac{n}{\gcd(n, \sigma(n))},
+\]
+which form OEIS A017665 \cite{SloaneA017665} and A017666 \cite{SloaneA017666} (equivalently the reduced numerator and denominator of $\sum_{d \mid n} d^{-1} = \sigma(n) / n$). Note that a positive integer $n$ is multiply perfect ($\sigma(n) = m n$ for some integer $m \ge 1$ \cite{Kanold1955}) if and only if $\mathrm{den}(n) = 1$, and $n$ is an Ore harmonic divisor number ($n \tau(n) / \sigma(n) \in \mathbb{Z}$ \cite{Kanold1957,Ore1948}) if and only if $\mathrm{num}(n) \mid \tau(n)$.
+
+Relaxing the divisibility condition $\mathrm{num}(n) \mid \tau(n)$ of Ore harmonic numbers to the inequality $\mathrm{num}(n) \le \tau(n)$ defines the set of \emph{abundancy-dominated} positive integers
+\[
+\mathcal{D} = \{n \ge 1 : \mathrm{num}(n) \le \tau(n)\} = \{n \ge 1 : \sigma(n) \le \tau(n) \gcd(n, \sigma(n))\},
+\]
+introduced by Antti Karttunen on September 19, 2025 as OEIS A388268 \cite{Karttunen2025a} via the auxiliary product $\tau(n) \gcd(n, \sigma(n))$ (OEIS A388270 \cite{Karttunen2025c}); its initial terms are $1, 6, 24, 28, 84, 120, 140, 224, 234, 270, \ldots$ and contain all multiply perfect numbers (since $\mathrm{num}(n) = I(n) \le \tau(n)$ whenever $\mathrm{den}(n) = 1$) as well as all Ore harmonic numbers. Restricting $\mathcal{D}$ to odd positive integers produces OEIS A388269 \cite{Karttunen2025b} (beginning $1, 544635, 931095, 6517665, 14705145, 15828615, \ldots$), while restricting $\mathcal{D}$ to integers $n = 2k$ with $k$ odd (that is, $v_2(n) = 1$) produces OEIS sequence A388277, introduced by Antti Karttunen on September 21, 2025 \cite{Karttunen2025d} with offset $1$:
+\[
+\mathcal{A} = \{k \ge 1 : k \equiv 1 \pmod 2 \text{ and } \mathrm{num}(2k) \le \tau(2k)\} = \{k \ge 1 : k \text{ odd and } 2k \in \mathcal{D}\}.
+\]
+Because $\tau(2k) = 2 \tau(k)$ and $\sigma(2k) = 3 \sigma(k)$ for every odd integer $k$, membership $k \in \mathcal{A}$ is equivalent to the multiplicative inequality
+\begin{equation}
+\tag{1.1}
+3 \sigma(k) \le 2 \tau(k) \gcd(2k, 3 \sigma(k)).
+\end{equation}
+In particular, any odd perfect number $k$ satisfies $\sigma(k) = 2k$, $\gcd(2k, 6k) = 2k$, and $\mathrm{num}(2k) = 3 < 2 \tau(k)$, so every odd perfect number would belong to both A388269 and A388277 \cite{Karttunen2025d}.
+
+The first ten terms of A388277 are
+\[
+3, \; 117, \; 135, \; 585, \; 819, \; 1485, \; 4095, \; 5733, \; 9009, \; 13923.
+\]
+Giovanni Resta computed the complete table of all $177$ terms of A388277 below $10^{12}$, running from $a(1) = 3$ to $a(177) = 951090265125$ \cite{Karttunen2025d}. Strikingly, every single one of those $177$ terms is divisible by $3$ (and all $176$ terms with $k > 3$ are in fact divisible by $9$). Their number of distinct prime factors $\omega(k)$ ranges over $\{1, \ldots, 8\}$ with distribution $(1, 2, 5, 10, 31, 68, 58, 2)$, peaking at $\omega(k) \in \{6, 7\}$; moreover, $51$ of the $177$ terms lie in A388269 (starting at $a(15) = 544635 = 3^2 \cdot 5 \cdot 7^2 \cdot 13 \cdot 19$), while the remaining $126$ fail $\mathrm{num}(k) \le \tau(k)$, and all $28$ listed terms $k > 1$ in the OEIS data entry of A388269 (up to $14827687875$) are multiples of $3$ belonging to A388277 \cite{Karttunen2025b,Karttunen2025d}. On the strength of this empirical barrier through $10^{12}$, Karttunen formulated the following conjecture on November 30, 2026, alongside companion questions asking for the least non-multiple of $3$ in A388277 (if one exists) and asking whether $\mathrm{A388269} \setminus \{1\}$ is a subsequence of A388277.
+
+\begin{conjecture}[Antti Karttunen \cite{Karttunen2025d}, November 30, 2026, OEIS A388277]
+Every term $k \in \mathcal{A}$ of OEIS A388277 is divisible by $3$.
+\end{conjecture}
+
+\subsection{Arithmetic explanation of the \texorpdfstring{$10^{12}$}{10\textasciicircum 12} barrier and summary of main results}
+
+There is a clean structural reason why multiples of $3$ dominate $\mathcal{A}$ throughout all computationally accessible ranges, and why the mechanism nonetheless reverses at twelve distinct prime factors. For an odd integer $k = \prod_{i=1}^{r} p_i^{e_i}$ not divisible by $3$, the external factor $\sigma(2) = 3$ in (1.1) can never be absorbed into $\gcd(2k, 3 \sigma(k))$; at the same time, whenever an exponent $e_i$ is odd, $\sigma(p_i^{e_i})$ is even, so $\sigma(k)$ accumulates an uncancelled power $2^{v_2(\sigma(k))}$ of which $\gcd(2k, 3 \sigma(k))$ cancels at most a single factor of $2$, and every factor of $3$ dividing $\sigma(p_i^{e_i})$ also survives uncancelled into $\mathrm{num}(2k) = 3 \cdot 2^{\max(v_2(\sigma(k)) - 1, 0)} \cdot 3^{v_3(\sigma(k))} \cdot M_{\ge 5}$, where $M_{\ge 5}$ collects all prime powers $q^{\max(v_q(\sigma(k)) - v_q(k), 0)}$ with $q \ge 5$. When $3 \mid k$, by contrast, the factor $\sigma(2) = 3$ and additional factors $3^{v_3(\sigma(k))}$ are absorbed into $\gcd(k, 3 \sigma(k))$, while $\sigma(3^a)$ contributes zero factors of $2$ whenever $a$ is even (as in $k = 117 = 3^2 \cdot 13$, where $\sigma(3^2) = 13$ is absorbed into $k$ and $\sigma(13) = 14 = 2 \cdot 7$ gives $\mathrm{num}(234) = 7 < 12 = \tau(234)$).
+
+Suppose, however, that we assemble a finite prime-power configuration $k = \prod_{i=1}^{r} p_i^{e_i}$ supported on primes $p_i \ge 5$ that is *$\{2, 3\}$-closed*: for every prime $q \ge 5$, the total $q$-adic in-degree $\sum_{i=1}^{r} v_q(\sigma(p_i^{e_i}))$ is at most $e_j$ if $q = p_j$ and $0$ otherwise, so $M_{\ge 5} = 1$. Writing $u = v_2(\sigma(k)) \ge 1$ and $w = v_3(\sigma(k))$, we then have the exact closed forms
+\begin{equation}
+\tag{1.2}
+\mathrm{num}(k) = 2^u \cdot 3^w, \qquad \mathrm{num}(2k) = 2^{u-1} \cdot 3^{w+1}, \qquad \tau(2k) = 2 \prod_{i=1}^{r} (e_i + 1).
+\end{equation}
+Every even exponent $e_i \ge 2$ satisfies $v_2(\sigma(p_i^{e_i})) = 0$ yet multiplies $\tau(2k)$ by $e_i + 1 \ge 3$; every odd exponent $e_i = 3$ with $p_i \equiv 1 \pmod 4$ and $3 \nmid \sigma(p_i^3)$ contributes only $v_2(\sigma(p_i^3)) = 2$ (matching its factor $e_i + 1 = 4 = 2^2$ in $\tau$) while feeding three odd prime factors back into the support; and every terminal prime $p_i \equiv 1 \pmod 4$ with $e_i = 1$, $p_i + 1 = 2 \cdot m_i$ ($m_i$ odd, $3 \nmid m_i$) is completely $2$-neutral ($e_i + 1 = 2^1 = 2^{v_2(p_i + 1)}$). Once a self-contained directed graph of such cyclotomic transitions closes on primes $p_i \ge 5$, the divisor-count gain from even exponents overtakes the residual factor $2^{u-1} \cdot 3^{w+1}$, shattering Conjecture 1.1.
+
+Our first main theorem develops this $\{2, 3\}$-closed crystal calculus together with a spare-denominator extension principle and constructs eight explicit counterexamples to Conjecture 1.1 spanning both residue classes $1$ and $5$ modulo $6$, both polarities of the undoubled condition $\mathrm{num}(k) \le \tau(k)$, and ratios $\tau(2k) / \mathrm{num}(2k)$ exceeding $10$.
+
+\begin{theorem}[Disproof of Conjecture 1.1 and $\{2, 3\}$-closed abundancy crystals]
+\leavevmode
+\begin{enumerate}
+\item \textup{(Crystal criterion.)} Let $k \ge 1$ be odd with $3 \nmid k$, and assume that for every prime $q \ge 5$ we have $v_q(\sigma(k)) \le v_q(k)$. Setting $u = v_2(\sigma(k))$ and $w = v_3(\sigma(k))$, we have $\mathrm{num}(k) = 2^u \cdot 3^w$, and if $u \ge 1$ then $\mathrm{num}(2k) = 2^{u-1} \cdot 3^{w+1}$, so $k \in \mathcal{A}$ if and only if $2^{u-1} \cdot 3^{w+1} \le 2 \tau(k)$. Moreover, if $q \ge 5$ is a prime with $q \nmid k \sigma(k)$ and $q + 1 = m d$ where $m$ is even, $d \mid \mathrm{den}(k)$, and $\gcd(m, \mathrm{den}(k) / d) = 1$, then $\tau(2 k q) = 2 \tau(2k)$ and $\mathrm{num}(2 k q) = m \, \mathrm{num}(2k)$, hence $k q \in \mathcal{A}$ whenever $m \, \mathrm{num}(2k) \le 2 \tau(2k)$.
+\item \textup{(Minimal $12$-prime crystal and simultaneous disproof for A388269.)} The $35$-digit odd integer
+\[
+k_0 = 5^3 \cdot 7^6 \cdot 11^2 \cdot 13^3 \cdot 17^2 \cdot 19 \cdot 29^2 \cdot 67 \cdot 109 \cdot 263^2 \cdot 307 \cdot 4733
+\]
+equals the integer $13251004376149173877215157354043875$, satisfies $\omega(k_0) = 12$ and $k_0 \equiv 1 \pmod 6$ (in particular $3 \nmid k_0$), and lies in both $\mathcal{A}$ (OEIS A388277) and $\mathcal{D}$ (hence OEIS A388269), with $\tau(k_0) = 290304$, $\mathrm{num}(k_0) = 110592 = 2^{12} \cdot 3^3$, $\tau(2 k_0) = 580608$, $\mathrm{num}(2 k_0) = 165888 = 2^{11} \cdot 3^4$, $\mathrm{den}(k_0) = \mathrm{den}(2 k_0) = 53389 = 7 \cdot 29 \cdot 263$, and $\tau(2 k_0) / \mathrm{num}(2 k_0) = 7 / 2$. Consequently, Conjecture 1.1 is false.
+\item \textup{(Spare-denominator $13$-prime extensions.)} For every prime $q$ in the five-element set $\{41, 173, 811, 1051, 1217\}$, the odd integer $k_0 q$ belongs to $\mathcal{A}$, satisfies $3 \nmid k_0 q$ and $\omega(k_0 q) = 13$, with $k_0 q \equiv 5 \pmod 6$ and $\tau(2 k_0 q) / \mathrm{num}(2 k_0 q) = 7 / 6$ for $q \in \{41, 173, 1217\}$, and $k_0 q \equiv 1 \pmod 6$ and $\tau(2 k_0 q) / \mathrm{num}(2 k_0 q) = 7 / 4$ for $q \in \{811, 1051\}$.
+\item \textup{(Separating $15$-prime and high-excess $21$-prime crystals.)} The $46$-digit crystal
+\[
+\begin{aligned}
+k_1 ={} & 5^2 \cdot 7^8 \cdot 11^2 \cdot 13 \cdot 17^2 \cdot 19^3 \cdot 31^2 \cdot 37^2 \\
+& \cdot 67 \cdot 181 \cdot 307 \cdot 331^2 \cdot 1063 \cdot 2617 \cdot 5233
+\end{aligned}
+\]
+satisfies $\omega(k_1) = 15$, $k_1 \equiv 1 \pmod 6$, $\gcd(k_1, 29 \cdot 109 \cdot 263 \cdot 4733) = 1$, $k_1 \in \mathcal{A}$ with $\tau(2 k_1) = 6718464 > 5971968 = \mathrm{num}(2 k_1)$ ($\tau(2 k_1) / \mathrm{num}(2 k_1) = 9 / 8$), yet $k_1 \notin \mathcal{D}$ since $\tau(k_1) = 3359232 < 3981312 = \mathrm{num}(k_1)$ ($\tau(k_1) / \mathrm{num}(k_1) = 27 / 32$). The $78$-digit crystal
+\[
+\begin{aligned}
+k_2 ={} & 5^6 \cdot 7^6 \cdot 11^2 \cdot 13^3 \cdot 17^4 \cdot 19^3 \cdot 29^2 \cdot 37^3 \cdot 43^3 \cdot 67 \cdot 73 \cdot 109 \\
+& \cdot 137^2 \cdot 181 \cdot 257 \cdot 263^2 \cdot 4733 \cdot 11093 \cdot 19531 \cdot 44371 \cdot 88741
+\end{aligned}
+\]
+satisfies $\omega(k_2) = 21$, $k_2 \equiv 5 \pmod 6$, $k_2 \in \mathcal{A} \cap \mathcal{D}$, $\tau(2 k_2) = 10404495360$, $\mathrm{num}(2 k_2) = 1019215872 = 2^{22} \cdot 3^5$, and $\tau(2 k_2) / \mathrm{num}(2 k_2) = 245 / 24 > 10$.
+\end{enumerate}
+\end{theorem}
+
+Our second main theorem gives unconditional Diophantine classifications for small-support regimes (squarefree integers, prime powers, all $3$-divisible biprimes, and three infinite two-parameter families of non-$3$-divisible biprimes), rigorously explaining why no low-complexity counterexample exists.
+
+\begin{theorem}[Squarefree, prime-power, and biprime classifications]
+\leavevmode
+\begin{enumerate}
+\item For every $k \in \mathbb{N}$, $(k \in \mathcal{A} \text{ and } k \text{ is squarefree}) \iff k = 3$, and $(k \in \mathcal{A} \text{ and } \omega(k) \le 1) \iff k = 3$.
+\item For every $k \in \mathbb{N}$, $(k \in \mathcal{A},\; 3 \mid k, \text{ and } \omega(k) = 2) \iff k \in \{117, 135\}$, corresponding to $117 = 3^2 \cdot 13$ and $135 = 3^3 \cdot 5$.
+\item For all primes $5 \le p < q$ and all integers $a, b \ge 1$, none of $p q^b$, $p^a q$, or $p^2 q^b$ (in particular $p^2 q^2$) belongs to $\mathcal{A}$.
+\end{enumerate}
+\end{theorem}
+
+Our third main theorem proves a completely general $q$-adic Lifting-the-Exponent upper bound on $\sigma(p^e)$ and deduces effective $S$-unit finiteness for both $\mathcal{D}$ (A388268) and $\mathcal{A}$ (A388277): no bounded prime support can produce infinitely many terms.
+
+\begin{theorem}[Universal prime-power divisor-sum valuation bound and $S$-unit finiteness]
+\leavevmode
+\begin{enumerate}
+\item For all distinct primes $p \ne q$ and every integer $e \ge 0$,
+\begin{equation}
+\tag{1.3}
+q^{v_q(\sigma(p^e))} \le \max(p + 1, p^{q - 1}) \cdot (e + 1).
+\end{equation}
+\item For every finite set $S \subset \mathbb{N}$, both $\{n \in \mathcal{D} : \mathrm{supp}(n) \subseteq S\}$ and $\{k \in \mathcal{A} : \mathrm{supp}(k) \subseteq S\}$ are finite, where $\mathrm{supp}(n) = \{p \text{ prime} : p \mid n\}$ (with an explicit upper bound $n \le \prod_{p \in P} p^{E_{\max}(P)}$ depending only on $P = \{p \in S : p \text{ prime}\}$). In particular, for every infinite subset $T \subseteq \mathcal{A}$, the set $\{p \text{ prime} : \exists k \in T,\, p \mid k\}$ is infinite.
+\end{enumerate}
+\end{theorem}
+
+Our fourth main theorem addresses Karttunen's companion subsequence question relating $\mathrm{A388269} \setminus \{1\} = \{k > 1 : k \text{ odd and } k \in \mathcal{D}\}$ to $\mathcal{A}$, proving automatic membership (with a strict factor of $4/3$ or $2$ to spare) in three of the four parity/valuation regimes and isolating the exact necessary and sufficient condition for any exception.
+
+\begin{theorem}[Exact odd-doubling transfer theorem]
+Let $k$ be an odd integer with $k \in \mathcal{D}$ (that is, $\mathrm{num}(k) \le \tau(k)$).
+\begin{enumerate}
+\item If $k$ is not a perfect square, then $k \in \mathcal{A}$ and $4 \, \mathrm{num}(2k) \le 3 \tau(2k)$.
+\item If $v_3(\sigma(k)) < v_3(k)$, then $k \in \mathcal{A}$ and $2 \, \mathrm{num}(2k) \le \tau(2k)$.
+\item One has $k \notin \mathcal{A}$ if and only if $k$ is an odd perfect square satisfying $v_3(k) \le v_3(\sigma(k))$ and $2 \tau(k) < 3 \, \mathrm{num}(k)$ (which holds trivially at $k = 1$).
+\end{enumerate}
+\end{theorem}
+
+Finally, our fifth main theorem determines the global sparsity of both $\mathcal{D}$ and $\mathcal{A}$ via an unconditional, completely self-contained analytic sieve combining exact-prime-divisor divisibility (in the tradition of Erd\H{o}s \cite{Erdos1959}, Erd\H{o}s and Pomerance \cite{ErdosPomerance1985}, Spiro \cite{Spiro1985}, and Pollack \cite{Pollack2011}), two-sided elementary Mertens estimates \cite{Mertens1874}, and a second-moment Tur\'an--Kubilius inequality \cite{Turan1934}.
+
+\begin{theorem}[Quantitative upper bound and asymptotic density zero]
+Set $D(X) = |\mathcal{D} \cap [1, X]|$ and $A(X) = |\mathcal{A} \cap [1, X]|$.
+\begin{enumerate}
+\item For every integer $m \ge 1$ and every prime $p \nmid m$, one has $p + 1 \mid \mathrm{num}(m p) \gcd(m, p + 1)$.
+\item There exists an absolute constant $C > 0$ such that for every integer $X \ge 16$,
+\begin{equation}
+\tag{1.4}
+D(X) \le \frac{C X}{\log \log X}, \qquad A(X) \le \frac{C X}{\log \log X}.
+\end{equation}
+*(More precisely, $D(X) \le 8 X / \log \log X$ for all sufficiently large $X$.)*
+\item Both $\mathcal{D}$ (OEIS A388268) and $\mathcal{A}$ (OEIS A388277) have asymptotic natural density zero:
+\[
+\lim_{X \to \infty} \frac{D(X)}{X} = 0, \qquad \lim_{X \to \infty} \frac{A(X)}{X} = 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Abundancy Numerators, \texorpdfstring{$\{2, 3\}$}{\textbraceleft 2, 3\textbraceright}-Closed Crystals, and Counterexamples}
+
+\subsection{Reduced-fraction and \texorpdfstring{$q$}{q}-adic valuation identities}
+
+We begin with the elementary arithmetic of $\mathrm{num}(n)$ and $\mathrm{den}(n)$, formalized in Section 1 of the Lean development (\leanid{abundancyNum\_rat\_and\_a388277\_iff}). For every integer $n \ge 1$, we have $\sigma(n) \ge n \ge 1$ and $g(n) = \gcd(n, \sigma(n)) \ge 1$, so $\mathrm{num}(n) = \sigma(n) / g(n) \ge 1$, $\mathrm{den}(n) = n / g(n) \ge 1$, and $\gcd(\mathrm{num}(n), \mathrm{den}(n)) = 1$. In $\mathbb{Q}$, the identity $\sigma(n) \, \mathrm{den}(n) = \mathrm{num}(n) \, n$ yields $\sigma(n) / n = \mathrm{num}(n) / \mathrm{den}(n)$ in lowest terms, confirming that $\mathrm{num}(n)$ and $\mathrm{den}(n)$ coincide with the canonical reduced numerator and denominator of the rational abundancy ratio $\sigma(n) / n$ (and for every $t \in \mathbb{N}$, $\mathrm{num}(n) \le t \iff \sigma(n) \le t \gcd(n, \sigma(n))$). Furthermore, for every prime $q$ and every $n \ge 1$, since $v_q(g(n)) = \min(v_q(n), v_q(\sigma(n)))$, we have
+\begin{equation}
+\tag{2.1}
+v_q(\mathrm{num}(n)) = v_q(\sigma(n)) - \min(v_q(n), v_q(\sigma(n))) = \max(v_q(\sigma(n)) - v_q(n), 0),
+\end{equation}
+where the right-hand side coincides with truncated subtraction $v_q(\sigma(n)) - v_q(n)$ on $\mathbb{N}$.
+
+By coprime multiplicativity of $\tau$ and $\sigma$---established directly from the divisor bijection $(d_1, d_2) \mapsto d_1 d_2$ between $\mathrm{Div}(a) \times \mathrm{Div}(b)$ and $\mathrm{Div}(a b)$ with inverse $d \mapsto (\gcd(d, a), \gcd(d, b))$ whenever $\gcd(a, b) = 1$---every positive integer $n = \prod_{p \in \mathrm{supp}(n)} p^{e_p}$ satisfies
+\begin{equation}
+\tag{2.2}
+\tau(n) = \prod_{p \in \mathrm{supp}(n)} (e_p + 1), \qquad \sigma(n) = \prod_{p \in \mathrm{supp}(n)} \sigma(p^{e_p}), \qquad (p - 1) \sigma(p^e) = p^{e+1} - 1.
+\end{equation}
+Two parity and coprimality facts play a recurring role:
+\begin{itemize}
+\item For any prime $p$ and exponent $e \ge 0$, $\sigma(p^e) \equiv 1 \pmod p$ (since $\sigma(p^e) = 1 + p \sum_{j=0}^{e-1} p^j$), so $\gcd(p, \sigma(p^e)) = 1$ and no prime power ever cancels a prime dividing its own divisor sum.
+\item For any odd prime $p$ and exponent $e \ge 0$, $\sigma(p^e) = \sum_{j=0}^{e} p^j \equiv e + 1 \pmod 2$, so $\sigma(p^e)$ is odd if and only if $e$ is even. Multiplying over $\mathrm{supp}(k)$ shows that for every odd integer $k \ge 1$, $\sigma(k)$ is odd if and only if every $v_p(k)$ is even, that is, if and only if $k$ is a perfect square.
+\end{itemize}
+
+\subsection{Proof of the \texorpdfstring{$\{2, 3\}$}{\textbraceleft 2, 3\textbraceright}-closed crystal criterion and extension laws}
+
+We now prove Theorem 1.2(1) (\leanid{two\_three\_closed\_crystal\_and\_extensions}), together with the self-contained prime extension clause included in our formalization.
+
+\begin{proof}[Proof of Theorem 1.2(1)]
+Let $k \ge 1$ be odd with $3 \nmid k$, and assume $v_q(\sigma(k)) \le v_q(k)$ for every prime $q \ge 5$. Set $u = v_2(\sigma(k))$ and $w = v_3(\sigma(k))$. Comparing prime factorizations via (2.1) and using $v_2(k) = v_3(k) = 0$ gives $v_2(\mathrm{num}(k)) = u$, $v_3(\mathrm{num}(k)) = w$, and $v_q(\mathrm{num}(k)) = 0$ for every prime $q \ge 5$; since both $\mathrm{num}(k)$ and $2^u \cdot 3^w$ are positive, unique factorization yields $\mathrm{num}(k) = 2^u \cdot 3^w$.
+
+For $n = 2k$, we have $v_2(2k) = 1$, $v_3(2k) = 0$, and $v_q(2k) = v_q(k)$ for $q \ge 5$, while $\sigma(2k) = 3 \sigma(k)$ has $v_2(\sigma(2k)) = u$, $v_3(\sigma(2k)) = w + 1$, and $v_q(\sigma(2k)) = v_q(\sigma(k)) \le v_q(k)$ for $q \ge 5$. Applying (2.1) at every prime shows $\mathrm{num}(2k) = 2^{\max(u - 1, 0)} \cdot 3^{w+1}$, which simplifies to $2^{u-1} \cdot 3^{w+1}$ when $u \ge 1$. Since $\tau(2k) = 2 \tau(k)$ and $k$ is odd, the criterion $k \in \mathcal{A} \iff 2^{u-1} \cdot 3^{w+1} \le 2 \tau(k)$ is immediate. Furthermore, if $q \ge 5$ is a prime with $q \nmid k$ and $q + 1 = 2^a \cdot 3^b$ ($a \ge 1$), then $\sigma(k q) = \sigma(k) (2^a \cdot 3^b)$ preserves the closure hypothesis at all primes $\ge 5$ and increments $(u, w)$ to $(u + a, w + b)$ while multiplying $\tau(k)$ by $2$.
+
+For the spare-denominator extension law, assume $2 \mid \sigma(k)$ (that is, $u \ge 1$) and let $q \ge 5$ be a prime with $q \nmid k$ and $q \nmid \sigma(k)$ such that $q + 1 = m d$, where $2 \mid m$, $d \mid D = \mathrm{den}(k)$, and $\gcd(m, D / d) = 1$. Set $g = \gcd(k, \sigma(k))$ and $N = \mathrm{num}(k)$, so $k = D g$, $\sigma(k) = N g$, $\gcd(D, N) = 1$, and $2 \mid N$ (since $g \mid k$ is odd and $2 \mid N g$). Because $\gcd(2k, 3) = 1$ and $\sigma(k) = 2 s'$, we have $\gcd(2k, \sigma(2k)) = \gcd(2k, 2 s') = 2 \gcd(k, s') = 2 \gcd(k, 2 s') = 2 g$, so $3 \sigma(k) = 2 g \, \mathrm{num}(2k)$. Since $\gcd(2k, q) = 1$, we obtain $\tau(2 k q) = 2 \tau(2k)$ and $\sigma(2 k q) = 3 \sigma(k) (m d)$. Any common divisor of $q$ and $3 \sigma(k) (m d)$ is $1$ because $q \ge 5$, $q \nmid \sigma(k)$, and $m d = q + 1 \equiv 1 \pmod q$; dropping the coprime factors $q$ and $3$ leaves
+\[
+\gcd(2 k q, \sigma(2 k q)) = \gcd(2k, \sigma(k) m d).
+\]
+Writing $D = d D'$ and $N = 2 N'$, we have $2k = (2 g d) D'$ and $\sigma(k) m d = (2 g d) (N' m)$. Since $\gcd(D', N') = 1$ (from $\gcd(D, N) = 1$) and $\gcd(D', m) = 1$ (by hypothesis), it follows that $\gcd(D', N' m) = 1$, whence $\gcd(2 k q, \sigma(2 k q)) = 2 g d$. Dividing $\sigma(2 k q) = 2 g \, \mathrm{num}(2k) m d$ by $2 g d$ gives $\mathrm{num}(2 k q) = m \, \mathrm{num}(2k)$, and the membership criterion $m \, \mathrm{num}(2k) \le 2 \tau(2k) \implies k q \in \mathcal{A}$ follows.
+\end{proof}
+
+\subsection{Explicit counterexample crystals and spare-denominator extensions}
+
+The minimal $12$-prime counterexample $k_0$ (\leanid{crystalMinimal}) arises from a tightly interlocked cyclotomic web on the support
+\[
+S_0 = \{5, 7, 11, 13, 17, 19, 29, 67, 109, 263, 307, 4733\},
+\]
+built around the high-leverage even-exponent hub $7^6$, whose divisor sum $\sigma(7^6) = (7^7 - 1) / 6 = 137257 = 29 \cdot 4733$ splits into two primes with $v_2 = v_3 = 0$, while $4733 + 1 = 2 \cdot 3^2 \cdot 263$ feeds the quadratic node $\sigma(263^2) = 69433 = 7^2 \cdot 13 \cdot 109$ and $\sigma(29^2) = 871 = 13 \cdot 67$, both of which recycle cleanly into $\{5, 7, 11, 13, 17, 19, 307\}$. Table 1 records the complete prime-power budget of $k_0$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete prime-power divisor-sum closure of the $12$-prime counterexample $k_0$.}
+\label{tab:k0}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$p^e$ & $e + 1$ & $\sigma(p^e)$ & Prime factorization of $\sigma(p^e)$ \\
+\midrule
+$5^3$ & $4$ & $156$ & $2^2 \cdot 3 \cdot 13$ \\
+$7^6$ & $7$ & $137257$ & $29 \cdot 4733$ \\
+$11^2$ & $3$ & $133$ & $7 \cdot 19$ \\
+$13^3$ & $4$ & $2380$ & $2^2 \cdot 5 \cdot 7 \cdot 17$ \\
+$17^2$ & $3$ & $307$ & $307$ \\
+$19^1$ & $2$ & $20$ & $2^2 \cdot 5$ \\
+$29^2$ & $3$ & $871$ & $13 \cdot 67$ \\
+$67^1$ & $2$ & $68$ & $2^2 \cdot 17$ \\
+$109^1$ & $2$ & $110$ & $2 \cdot 5 \cdot 11$ \\
+$263^2$ & $3$ & $69433$ & $7^2 \cdot 13 \cdot 109$ \\
+$307^1$ & $2$ & $308$ & $2^2 \cdot 7 \cdot 11$ \\
+$4733^1$ & $2$ & $4734$ & $2 \cdot 3^2 \cdot 263$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Multiplying the fourth column of Table 1 yields the exact factorization
+\[
+\sigma(k_0) = 2^{12} \cdot 3^3 \cdot 5^3 \cdot 7^5 \cdot 11^2 \cdot 13^3 \cdot 17^2 \cdot 19 \cdot 29 \cdot 67 \cdot 109 \cdot 263 \cdot 307 \cdot 4733.
+\]
+Comparing exponents against $k_0 = 5^3 \cdot 7^6 \cdot 11^2 \cdot 13^3 \cdot 17^2 \cdot 19 \cdot 29^2 \cdot 67 \cdot 109 \cdot 263^2 \cdot 307 \cdot 4733$ shows exact saturation $v_q(\sigma(k_0)) = v_q(k_0)$ at nine of the twelve primes ($5, 11, 13, 17, 19, 67, 109, 307, 4733$) and a surplus of exactly one power at each of $\{7, 29, 263\}$:
+\[
+\begin{aligned}
+\mathrm{den}(k_0) = \mathrm{den}(2 k_0) &= 7 \cdot 29 \cdot 263 = 53389, \\
+\mathrm{num}(k_0) &= 2^{12} \cdot 3^3 = 110592, \qquad \mathrm{num}(2 k_0) = 2^{11} \cdot 3^4 = 165888.
+\end{aligned}
+\]
+Meanwhile $\tau(k_0) = 4 \cdot 7 \cdot 3 \cdot 4 \cdot 3 \cdot 2 \cdot 3 \cdot 2 \cdot 2 \cdot 3 \cdot 2 \cdot 2 = 2^9 \cdot 3^4 \cdot 7 = 290304$ and $\tau(2 k_0) = 2^{10} \cdot 3^4 \cdot 7 = 580608$, giving
+\[
+\frac{\tau(k_0)}{\mathrm{num}(k_0)} = \frac{21}{8} = 2.625 > 1, \qquad \frac{\tau(2 k_0)}{\mathrm{num}(2 k_0)} = \frac{7}{2} = 3.5 > 1,
+\]
+with abundancy indices $I(k_0) = 110592 / 53389 \approx 2.071438$ and $I(2 k_0) = 165888 / 53389 \approx 3.107157$, and $k_0 \equiv 1 \pmod 6$. Thus $k_0 \in \mathcal{A}$ is not divisible by $3$, disproving Conjecture 1.1 (\leanid{not\_all\_a388277\_dvd\_three}), and $k_0$ simultaneously certifies that OEIS A388269 contains terms $k > 1$ not divisible by $3$.
+
+Because $2 \tau(2 k_0) / \mathrm{num}(2 k_0) = 7$, Theorem 1.2(1) shows that \emph{every} prime $q \notin S_0$ of the form $q = m d - 1$ with $d \mid 53389 = 7 \cdot 29 \cdot 263$ and $m \in \{2, 4, 6\}$ produces a $13$-prime counterexample $k_0 q \in \mathcal{A}$ with $3 \nmid k_0 q$. Testing all $3 \cdot 8 = 24$ candidates $m d - 1$ ($m \in \{2, 4, 6\}$, $d \in \{1, 7, 29, 203, 263, 1841, 7627, 53389\}$) yields five primes $q \ge 5$ outside $S_0$:
+\begin{itemize}
+\item $q = 41$ ($q + 1 = 6 \cdot 7$): $k_0 q \equiv 5 \pmod 6$ ($36$ digits), $\mathrm{num}(2 k_0 q) = 995328$, $\tau(2 k_0 q) = 1161216$, ratio $7 / 6$;
+\item $q = 173$ ($q + 1 = 6 \cdot 29$): $k_0 q \equiv 5 \pmod 6$ ($37$ digits), $\mathrm{num}(2 k_0 q) = 995328$, $\tau(2 k_0 q) = 1161216$, ratio $7 / 6$;
+\item $q = 811$ ($q + 1 = 4 \cdot 203$): $k_0 q \equiv 1 \pmod 6$ ($38$ digits), $\mathrm{num}(2 k_0 q) = 663552$, $\tau(2 k_0 q) = 1161216$, ratio $7 / 4$;
+\item $q = 1051$ ($q + 1 = 4 \cdot 263$): $k_0 q \equiv 1 \pmod 6$ ($38$ digits), $\mathrm{num}(2 k_0 q) = 663552$, $\tau(2 k_0 q) = 1161216$, ratio $7 / 4$;
+\item $q = 1217$ ($q + 1 = 6 \cdot 203$): $k_0 q \equiv 5 \pmod 6$ ($38$ digits), $\mathrm{num}(2 k_0 q) = 995328$, $\tau(2 k_0 q) = 1161216$, ratio $7 / 6$.
+\end{itemize}
+(The remaining nineteen pairs consist of $4 \cdot 1 - 1 = 3$, the two in-support primes $6 \cdot 1 - 1 = 5$ and $2 \cdot 7 - 1 = 13$, and sixteen non-primes; all five valid extensions are verified in \leanid{crystal\_counterexamples\_complete}, and the three primes $q \in \{41, 173, 1217\}$ already flip the residue class from $1$ to $5 \pmod 6$.)
+
+To demonstrate that non-multiples of $3$ in $\mathcal{A}$ do not rely on the $7^6 \to 29 \cdot 4733 \to 263^2 \to 109$ cycle and need not come from $\mathrm{A388269}$, we construct the independent $15$-prime $46$-digit crystal $k_1$ (\leanid{crystalSeparating}), with decimal expansion
+\[
+k_1 = 3510540561515572218132326640273550728159245725,
+\]
+anchored on $\sigma(7^8) = 6725601 = 3^2 \cdot 19 \cdot 37 \cdot 1063$ and the chain $5^2 \to 31^2 \to 331^2 \to 5233 \to 2617$, with remaining transitions $\sigma(11^2) = 7 \cdot 19$, $\sigma(13) = 2 \cdot 7$, $\sigma(17^2) = 307$, $\sigma(19^3) = 2^3 \cdot 5 \cdot 181$, $\sigma(37^2) = 3 \cdot 7 \cdot 67$, $\sigma(67) = 2^2 \cdot 17$, $\sigma(181) = 2 \cdot 7 \cdot 13$, $\sigma(307) = 2^2 \cdot 7 \cdot 11$, $\sigma(1063) = 2^3 \cdot 7 \cdot 19$, $\sigma(2617) = 2 \cdot 7 \cdot 11 \cdot 17$, and $\sigma(5233) = 2 \cdot 2617$. Here $u = 14$, $w = 5$, and $\mathrm{den}(k_1) = 5 \cdot 31 \cdot 37 \cdot 331 = 1898285$. Because doubling replaces $\mathrm{num}(k_1) = 2^{14} \cdot 3^5$ by $\mathrm{num}(2 k_1) = (3 / 2) \mathrm{num}(k_1) = 2^{13} \cdot 3^6$ while replacing $\tau(k_1) = 2^9 \cdot 3^8$ by $\tau(2 k_1) = 2 \tau(k_1) = 2^{10} \cdot 3^8$, the ratio improves by a factor of $4 / 3$, crossing $1$ from $27 / 32 = 0.84375 < 1$ to $9 / 8 = 1.125 > 1$.
+
+Finally, grafting the two higher-degree cyclotomic chains $\sigma(5^6) = 19531 \to 257 \to 43^3 \to 37^3 \to 137^2 \to 73$ and $\sigma(17^4) = 88741 \to 44371 \to 11093 \to 43^2$ onto the $7^6$ core (while omitting $307$) produces the $21$-prime $78$-digit $\{2, 3\}$-closed crystal $k_2$ (\leanid{crystalHighExcess}), with decimal expansion
+\[
+\begin{aligned}
+k_2 ={} & 1232561900403198862848884989660915412531 \\
+& 38166986070211337319894505252478109375,
+\end{aligned}
+\]
+which lies directly in the residue class $k_2 \equiv 5 \pmod 6$ without auxiliary extension primes and achieves $\tau(2 k_2) / \mathrm{num}(2 k_2) = 245 / 24 \approx 10.208333$. Table 2 compares all three primary crystals; in Lean, each of $k_0, k_1, k_2$ is certified purely from prime-power multiplicativity (via \leanid{append\_prime\_pow} and \leanid{abundancy\_from\_factor}) and verified primality of every support prime.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary invariants of the three $\{2, 3\}$-closed counterexample crystals $k_0, k_1, k_2$.}
+\label{tab:crystals}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Crystal & Digits & $\omega, \Omega$ & $k \bmod 6$ & $(u, w)$ & $\mathrm{den}(2k)$ & $\tau(k)/\mathrm{num}(k)$ & $\tau(2k)/\mathrm{num}(2k)$ \\
+\midrule
+$k_0$ & $35$ & $12, 25$ & $1$ & $(12, 3)$ & $53389$ & $21 / 8$ & $7 / 2$ \\
+$k_1$ & $46$ & $15, 30$ & $1$ & $(14, 5)$ & $1898285$ & $27 / 32$ & $9 / 8$ \\
+$k_2$ & $78$ & $21, 46$ & $5$ & $(23, 4)$ & $301975811$ & $245 / 32$ & $245 / 24$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Diophantine Classifications for Small Prime Support}
+
+\subsection{Squarefree and prime-power terms}
+
+We next prove Theorem 1.3(1) (\leanid{a388277\_squarefree\_and\_prime\_pow\_iff}).
+
+\emph{Key squarefree descent lemma.} Suppose $m \ge 2$ is an odd squarefree integer with $3 \nmid m$ and set $S = \mathrm{supp}(m)$, so every $p \in S$ satisfies $p \ge 5$, $\tau(m) = 2^{|S|}$, and $P = \sigma(m) = \prod_{p \in S} (p + 1)$. We claim that $P > 2^{|S|} \gcd(m, P)$. Indeed, write $P = 2^{|S|} U$ where $U = \prod_{p \in S} (p + 1) / 2$. Since $m$ is odd, $\gcd(m, P) = \gcd(m, U)$, so $P \le 2^{|S|} \gcd(m, P)$ would force $U \le \gcd(m, U)$, hence $U \mid m$. Choosing $p_0 = \min S \ge 5$, we have $(p_0 + 1) / 2 \ge 3$ and $(p_0 + 1) / 2 \mid U \mid m$, so any prime factor $q$ of $(p_0 + 1) / 2$ satisfies $q \in S$ and $p_0 \le q \le (p_0 + 1) / 2$, contradicting $p_0 \ge 5$.
+
+\begin{proof}[Proof of Theorem 1.3(1)]
+Direct computation verifies $3 \in \mathcal{A}$ ($\tau(6) = 4 > 2 = \mathrm{num}(6)$) and $1 \notin \mathcal{A}$ ($\tau(2) = 2 < 3 = \mathrm{num}(2)$). Let $k \in \mathcal{A}$ be squarefree.
+\begin{itemize}
+\item If $3 \nmid k$, then $k \ge 5$ and $\gcd(2k, 3) = 1$, so $\gcd(2k, 3 P) = \gcd(2k, P) \le 2 \gcd(k, P)$ where $P = \sigma(k) = 2^{|S|} U$ and $S = \mathrm{supp}(k)$. Then (1.1) yields $3 P \le 4 \cdot 2^{|S|} \gcd(k, P)$, hence $3 U \le 4 \gcd(k, U)$. Writing $U = c \gcd(k, U)$ forces $3 c \le 4$, so $c = 1$ and $P \le 2^{|S|} \gcd(k, P)$, contradicting the descent lemma.
+\item If $k = 3 m$ with $m$ odd, squarefree, and $3 \nmid m$, assume $m \ge 2$ and set $P = \sigma(m) = 2^{|S|} U$ ($S = \mathrm{supp}(m)$). Since $2k = 6 m$ and $\sigma(2k) = 12 P$ with $m$ odd, we have $\gcd(2k, \sigma(2k)) = 6 \gcd(m, P) = 6 \gcd(m, U)$, while $\tau(2k) = 4 \cdot 2^{|S|}$. Now (1.1) yields $U \le 2 \gcd(m, U)$, so $U = c \gcd(m, U)$ with $c \in \{1, 2\}$. The case $c = 1$ contradicts the descent lemma. If $c = 2$, let $g = \gcd(m, U)$ (which is odd, so $v_2(U) = 1$) and let $p_0 = \min S \ge 5$. If $2 \nmid (p_0 + 1) / 2$, then $w = (p_0 + 1) / 2 \ge 3$ divides $g \mid m$. If $2 \mid (p_0 + 1) / 2$, then $p_0 \ne 5$ (since $3$ is odd) and $p_0 \ne 7$ (since $(7 + 1) / 2 = 4 \mid U$ would contradict $v_2(U) = 1$), so $p_0 \ge 11$ and $w = (p_0 + 1) / 4 \ge 3$ divides $U / 2 = g \mid m$. In either case $w$ has a prime divisor $q \in S$ with $p_0 \le q \le w \le (p_0 + 1) / 2$, a contradiction. Thus $m = 1$ and $k = 3$.
+\end{itemize}
+
+For $\omega(k) \le 1$, any odd $k \in \mathcal{A}$ has $k > 1$, so $k = p^e$ for an odd prime $p$ and $e \ge 1$. If $p = 3$ and $e \ge 2$, then $\gcd(3^e, 3 \sigma(3^e)) = 3$ (by $\gcd(3, \sigma(3^e)) = 1$), so $\gcd(2 \cdot 3^e, 3 \sigma(3^e)) \le 6$ and (1.1) gives $3^{e+1} - 1 = 2 \sigma(3^e) \le 8 (e + 1)$, which fails for all $e \ge 2$ (already $3^3 - 1 = 26 > 24$). If $p \ge 5$, then $\gcd(2 p^e, 3 \sigma(p^e)) \le 2$ and (1.1) gives $3 (5^{e+1} - 1) \le 12 \sigma(p^e) \le 16 (e + 1)$, which fails for all $e \ge 1$ (already $72 > 32$). Hence $k = 3$.
+\end{proof}
+
+\subsection{Universal Lifting-the-Exponent bound on \texorpdfstring{$\sigma(p^e)$}{sigma(p\textasciicircum e)}}
+
+To control both biprimes and general $S$-units, we establish the classical Lifting-the-Exponent (LTE) formulas from scratch in Section 5 (\leanid{lte\_odd\_prime}, \leanid{lte\_four}):
+\begin{itemize}
+\item For every odd prime $q$, integer $x > 1$ with $q \mid x - 1$, and $m \ge 1$, $v_q(x^m - 1) = v_q(x - 1) + v_q(m)$.
+\item For every integer $x > 1$ with $4 \mid x - 1$ and $m \ge 1$, $v_2(x^m - 1) = v_2(x - 1) + v_2(m)$.
+\end{itemize}
+
+Specializing to $q = 3$ and any prime $p \ge 5$, $b \ge 1$ (\leanid{divisorSum\_factorization\_three}) gives the exact formula
+\begin{equation}
+\tag{3.1}
+v_3(\sigma(p^b)) = \begin{cases} v_3(b + 1) & \text{if } p \equiv 1 \pmod 3, \\ 0 & \text{if } p \equiv 2 \pmod 3 \text{ and } 2 \mid b, \\ v_3(p + 1) + v_3(b + 1) & \text{if } p \equiv 2 \pmod 3 \text{ and } 2 \nmid b. \end{cases}
+\end{equation}
+
+\begin{proof}[Proof of Theorem 1.4(1)]
+Let $p \ne q$ be distinct primes and $e \ge 0$, so $(p - 1) \sigma(p^e) = p^{e+1} - 1$.
+\begin{enumerate}
+\item *Case $q = 2$ (so $p$ is odd).* If $e$ is even, $\sigma(p^e)$ is odd and $2^0 = 1 \le \max(p + 1, p)(e + 1)$. If $e$ is odd, write $e + 1 = 2 s$ ($s \ge 1$). Since $4 \mid p^2 - 1 = (p - 1)(p + 1)$, the $4$-adic LTE lemma applied to $(p^2)^s - 1$ gives $v_2(p - 1) + v_2(\sigma(p^e)) = v_2(p - 1) + v_2(p + 1) + v_2(s)$, hence $v_2(\sigma(p^e)) = v_2(p + 1) + v_2(s)$ and $2^{v_2(\sigma(p^e))} \le (p + 1) s \le (p + 1)(e + 1)$.
+\item *Case $q \ge 3$ and $q \mid p - 1$.* Odd-prime LTE gives $v_q(p - 1) + v_q(\sigma(p^e)) = v_q(p - 1) + v_q(e + 1)$, so $q^{v_q(\sigma(p^e))} = q^{v_q(e + 1)} \le e + 1$.
+\item *Case $q \ge 3$ and $q \nmid p - 1$.* If $q \nmid p^{e+1} - 1$, then $v_q(\sigma(p^e)) = 0$ and the bound is trivial. Otherwise $p^{e+1} \equiv 1 \pmod q$, while Fermat's little theorem gives $p^{q-1} \equiv 1 \pmod q$. Hence the multiplicative order of $p$ in $(\mathbb{Z} / q \mathbb{Z})^{\times}$ divides $d = \gcd(e + 1, q - 1) \in [1, q - 1]$, so $q \mid p^d - 1$. Writing $e + 1 = d s$ ($s \ge 1$) and applying odd-prime LTE to $(p^d)^s - 1$ yields
+\[
+v_q(\sigma(p^e)) = v_q(p^{e+1} - 1) = v_q(p^d - 1) + v_q(s),
+\]
+whence $q^{v_q(\sigma(p^e))} \le (p^d - 1) s \le p^{q-1} (e + 1) \le \max(p + 1, p^{q-1})(e + 1)$.
+\end{enumerate}
+\end{proof}
+
+\subsection{Complete classification of \texorpdfstring{$3$}{3}-divisible biprimes and non-\texorpdfstring{$3$}{3} biprime obstructions}
+
+\begin{proof}[Proof of Theorem 1.3(2)]
+Direct computation confirms $117 = 3^2 \cdot 13 \in \mathcal{A}$ ($\tau(234) = 12 \ge 7 = \mathrm{num}(234)$) and $135 = 3^3 \cdot 5 \in \mathcal{A}$ ($\tau(270) = 16 \ge 8 = \mathrm{num}(270)$). Conversely, let $k = 3^a p^b \in \mathcal{A}$ with $p \ge 5$ prime and $a, b \ge 1$. Write $s_3 = \sigma(3^a) = (3^{a+1} - 1) / 2$, $s_p = \sigma(p^b) > p^b$, $g_3 = \gcd(3^a, 3 s_p)$, $g_p = \gcd(p^b, s_3)$, and $v = v_3(s_p)$. Using $\gcd(3, s_3) = \gcd(p, s_p) = 1$, we obtain $\gcd(2k, 3 s_3 s_p) \le 2 g_3 g_p$, so (1.1) implies
+\begin{equation}
+\tag{3.2}
+3 s_3 s_p \le 4 (a + 1)(b + 1) g_3 g_p.
+\end{equation}
+Since $g_3 \le \min(3^a, 3^{v+1})$ and $g_p \le \min(p^b, s_3)$, (3.2) yields both $s_3 s_p \le 4 (a + 1)(b + 1) 3^v g_p$ and $3 p^b < 3 s_p \le 4 (a + 1)(b + 1) 3^a$. Using (3.1), we partition into three regimes:
+\begin{enumerate}
+\item *$p \equiv 1 \pmod 3$ or $2 \mid b$.* Here $3^v \le b + 1$, so $3^{a+1} - 1 = 2 s_3 < 8 (a + 1)(b + 1)^2$ and $3 \cdot 5^b < 4 (a + 1)(b + 1) 3^a$. Comparing exponential growth rules out $\max(a, b) \ge 9$ and restricts $(a, b)$ to $a \le 6$, $b \le 6$ (\leanid{exp\_box\_subcase1}).
+\item *$p \equiv 2 \pmod 3$ and $b = 1$.* Here $s_p = p + 1 = 2 \cdot 3^v u$ with $u \ge 1$. If $p \nmid s_3$, then $g_p = 1$ and $s_3 \le 4 (a + 1)$, forcing $a = 1$. If $p \mid s_3$, write $s_3 = p c$ ($c \ge 1$); then $c u \le 4 (a + 1)$ and $v \le a$, whence $3^{a+1-v} \le 16 (a + 1)$. Eliminating $3^v$ between $3^{a+1} \equiv 1 \pmod p$ and $2 u \cdot 3^v \equiv 1 \pmod p$ yields
+\begin{equation}
+\tag{3.3}
+p \mid 2 u (3^{a+1} - 1) - 3^{a+1-v} (2 u \cdot 3^v - 1) = 3^{a+1-v} - 2 u,
+\end{equation}
+where $3^{a+1-v} - 2 u \ne 0$ by parity (odd minus even). Hence $p \le |3^{a+1-v} - 2 u| \le 16 (a + 1)$ and $s_3 = p c \le 64 (a + 1)^2$, so $3^{a+1} - 1 \le 128 (a + 1)^2$, forcing $a \le 8$ (\leanid{three\_dvd\_biprime\_b1\_a\_le}).
+\item *$p \equiv 2 \pmod 3$ and $b \ge 3$ odd.* Here $2 \cdot 3^v \le (p + 1)(b + 1)$ while $s_p > (p + 1) p^{b-1}$ (grouping the two highest terms $p^b + p^{b-1}$), so cancelling $p + 1$ gives $p^{b-1} < 2 (a + 1)(b + 1)^2$ and $s_3 < 2 (a + 1)(b + 1)^2 p$. Since $b - 1 \ge 2$, we have $p^2 \le p^{b-1} < 2 (a + 1)(b + 1)^2$, hence $s_3^2 < 8 (a + 1)^3 (b + 1)^6$ together with $5^{b-1} < 2 (a + 1)(b + 1)^2$, forcing $(a \le 7,\, b = 3)$ or $(a = 8,\, b = 5)$ (\leanid{exp\_box\_subcase2}).
+\end{enumerate}
+
+In all three cases $a \le 8$ and $b \le 6$ (\leanid{three\_dvd\_biprime\_box}). If $p \mid s_3$, factoring $s_3$ for $1 \le a \le 8$ yields prime divisors $p \ge 5$ only in $\{5, 7, 11, 13, 41, 757, 1093\}$, and checking every triple $(a, p, b)$ with $3 p^b < 4 (a + 1)(b + 1) 3^a$ leaves solely $(2, 13, 1) \mapsto 117$ and $(3, 5, 1) \mapsto 135$. If $p \nmid s_3$, then $g_p = 1$ and $3 s_3 p^b < 4 (a + 1)(b + 1) 3^a$, restricting to $b = 1$ with $p \in \{5, 7, 11, 13\}$ or $(b, p) = (2, 5)$, each violating $3 s_3 s_p \le 4 (a + 1)(b + 1) g_3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.3(3)]
+For primes $5 \le p < q$ (so $q \ge p + 2 \ge 7$) and $k = p^a q^b \in \mathcal{A}$ ($a, b \ge 1$), (1.1) implies
+\begin{equation}
+\tag{3.4}
+3 s_p s_q \le 2 (a + 1)(b + 1) \gcd(2, s_p s_q) \gcd(p^a, s_q) \gcd(q^b, s_p)
+\end{equation}
+with $s_p = \sigma(p^a)$ and $s_q = \sigma(q^b)$.
+\begin{itemize}
+\item *Family $p q^b$:* Since $q > p + 1$, $\gcd(q^b, p + 1) = 1$, and (3.4) gives $3 (p + 1) \cdot 7^b < 3 (p + 1) s_q \le 8 (b + 1) p$, contradicting $8 (b + 1) < 3 \cdot 7^b$ for all $b \ge 1$.
+\item *Family $p^a q$:* Write $\gcd(p^a, q + 1) = p^r$ ($0 \le r \le a$) and $q + 1 = p^r d$ ($d \ge 2$ even). If $q \nmid s_p$, then $3 \cdot 5^a < 3 s_p \le 4 (a + 1)$, impossible. If $s_p = q c$ ($c \ge 1$), then $3 c d \le 8 (a + 1)$, $r < a$, and $3 p^{a-r} < 8 (a + 1)$. For $r = 0$ this forces $a = 1$ (excluded by $p q^1$); for $r = 1$ this forces $a = 2$ and $p \in \{5, 7\}$, where $\sigma(5^2) = 31$ gives $q = 31$ ($5 \nmid 32$) and $\sigma(7^2) = 3 \cdot 19$ gives $q = 19$ ($7 \nmid 20$). For $r \ge 2$, the resultant identity $q \mid d (p^{a+1} - 1) - p^{a+1-r}(d p^r - 1) = p^{a+1-r} - d \ne 0$ (again nonzero since $p^{a+1-r}$ is odd and $d$ is even) forces $d < p^{a+1-r}$, $q \le p^{a+1-r}$, and $3 p^{r-1} < 4 (a + 1)$. Multiplying by $3 p^{a-r} < 8 (a + 1)$ yields $9 \cdot 5^{a-1} < 32 (a + 1)^2$, forcing $(a, r, p) = (3, 2, 5)$, $\sigma(5^3) = 156 = 2^2 \cdot 3 \cdot 13$, and $q = 13$, contradicting $25 \nmid 14$.
+\item *Family $p^2 q^b$:* The case $b = 1$ is covered by $p^a q$. Note $s_p = p^2 + p + 1 < (p + 2)^2 \le q^2$, so $\gcd(q^b, s_p) \in \{1, q\}$. For $b = 2$, both $s_p$ and $s_q = q^2 + q + 1$ are odd, so $\gcd(2, s_p s_q) = 1$ and $s_p s_q \le 6 \gcd(p^2, s_q) \gcd(q^2, s_p)$; thus $s_p = q c$, $s_q = p^r d$ with $r \in \{0, 1, 2\}$, $c d \le 6$, and $d \ge 2$. Here $r = 0$ fails trivially, $r = 1$ gives $p^4 < (q c)^2 < p c^2 d \le 18 p$ (contradicting $p \ge 5$), and $r = 2$ forces $d \in \{3, 5\}$ odd and $c = 1$ (since $s_p$ is odd), so $q = p^2 + p + 1$ and $s_q > p^4 > 5 p^2$, contradiction. Finally, for $b \ge 3$, (3.4) gives $p^2 q^b < s_p s_q \le 4 (b + 1) p^2 q$, hence $7^{b-1} \le q^{b-1} < 4 (b + 1)$, which fails for all $b \ge 3$ (already $49 > 16$).
+\end{itemize}
+\end{proof}
+
+\section{Effective \texorpdfstring{$S$}{S}-Unit Finiteness and Exact Odd-Doubling Transfer}
+
+\subsection{Effective \texorpdfstring{$S$}{S}-unit finiteness via Theorem 1.4(1)}
+
+\begin{proof}[Proof of Theorem 1.4(2)]
+Let $S \subset \mathbb{N}$ be finite and set $P = \{p \in S : p \text{ prime}\}$ and $C_P = \prod_{q \in P} \prod_{p \in P \setminus \{q\}} \max(p + 1, p^{q-1})$. Using the elementary binomial estimate $\binom{E}{d+1} \le 2^E$ for $E \ge 2(d + 1)$ (\leanid{pow\_two\_dominates\_poly}), let $E_0 \in \mathbb{N}$ be explicit such that $C_P (E + 1)^{|P|^2} < 2^E$ for all $E \ge E_0$ (specifically $E_0 = (|P|^2 + 1)! (C_P + 1) 2^{|P|^2 + 1} + 2 (|P|^2 + 1)$ suffices), and set $E_{\max} = \max(E_0, 1)$.
+
+Let $n \in \mathcal{D}$ satisfy $\mathrm{supp}(n) \subseteq S$ (hence $\mathrm{supp}(n) \subseteq P$), and suppose for contradiction that $E = \max_{p \in \mathrm{supp}(n)} v_p(n) > E_{\max} \ge E_0$, attained at $p_0 \in \mathrm{supp}(n)$. On one hand, $n \ge p_0^E \ge 2^E$ and $\tau(n) = \prod_{p \in \mathrm{supp}(n)} (v_p(n) + 1) \le (E + 1)^{|P|}$. On the other hand, let $g = \gcd(n, \sigma(n))$. Every prime $q \in \mathrm{supp}(g)$ lies in $\mathrm{supp}(n) \subseteq P$, and since $\gcd(q, \sigma(q^{v_q(n)})) = 1$, the term $p = q$ contributes zero to $v_q(\sigma(n))$; invoking Theorem 1.4(1) on each remaining factor $p \in \mathrm{supp}(n) \setminus \{q\}$ gives
+\begin{equation}
+\tag{4.1}
+q^{v_q(g)} \le q^{v_q(\sigma(n))} = \prod_{p \in \mathrm{supp}(n) \setminus \{q\}} q^{v_q(\sigma(p^{v_p(n)}))} \le (E + 1)^{|P| - 1} \prod_{p \in P \setminus \{q\}} \max(p + 1, p^{q-1}).
+\end{equation}
+Multiplying (4.1) over all $q \in \mathrm{supp}(g) \subseteq P$ gives $g \le C_P (E + 1)^{|P|(|P| - 1)}$. Since $n \in \mathcal{D}$, combining with $\tau(n) \le (E + 1)^{|P|}$ yields
+\[
+2^E \le n \le \sigma(n) \le \tau(n) g \le C_P (E + 1)^{|P|^2},
+\]
+contradicting $E \ge E_0$. Therefore $v_p(n) \le E_{\max}$ for every $p \in \mathrm{supp}(n)$, so $n \le \prod_{p \in P} p^{E_{\max}}$, establishing finiteness of $\{n \in \mathcal{D} : \mathrm{supp}(n) \subseteq S\}$.
+
+For $\mathcal{A}$, the injective map $k \mapsto 2k$ sends $\{k \in \mathcal{A} : \mathrm{supp}(k) \subseteq S\}$ into $\{n \in \mathcal{D} : \mathrm{supp}(n) \subseteq S \cup \{2\}\}$, so the former is also finite. Finally, if $T \subseteq \mathcal{A}$ had only finitely many prime divisors $S_T$, then $T \subseteq \{k \in \mathcal{A} : \mathrm{supp}(k) \subseteq S_T\}$ would be finite.
+\end{proof}
+
+\subsection{Exact doubling transfer for odd abundancy-dominated integers}
+
+\begin{proof}[Proof of Theorem 1.5]
+Let $k$ be odd (so $k \ge 1$, $v_2(k) = 0$, $v_2(2k) = 1$, $\tau(2k) = 2 \tau(k)$, and $\sigma(2k) = 3 \sigma(k)$). Comparing (2.1) for $2k$ and $k$ prime by prime (\leanid{abundancyNum\_two\_mul\_odd\_cases}):
+\begin{itemize}
+\item At every prime $q \ge 5$, $v_q(\mathrm{num}(2k)) = v_q(\mathrm{num}(k))$.
+\item At $q = 2$, $k$ is a square if and only if $v_2(\sigma(k)) = 0$ (giving $v_2(\mathrm{num}(2k)) = v_2(\mathrm{num}(k)) = 0$), and $k$ is a non-square if and only if $v_2(\sigma(k)) \ge 1$ (giving $v_2(\mathrm{num}(2k)) = v_2(\sigma(k)) - 1 = v_2(\mathrm{num}(k)) - 1$).
+\item At $q = 3$, since $v_3(\sigma(2k)) = v_3(\sigma(k)) + 1$ and $v_3(2k) = v_3(k)$, we have $v_3(\mathrm{num}(2k)) = 0 = v_3(\mathrm{num}(k))$ when $v_3(\sigma(k)) < v_3(k)$, and $v_3(\mathrm{num}(2k)) = v_3(\mathrm{num}(k)) + 1$ when $v_3(k) \le v_3(\sigma(k))$.
+\end{itemize}
+
+We therefore obtain the exact four-branch identity
+\begin{equation}
+\tag{4.2}
+\mathrm{num}(2k) = \begin{cases} \frac{1}{2} \, \mathrm{num}(k) & \text{if } k \ne \square \text{ and } v_3(\sigma(k)) < v_3(k), \\[3pt] \frac{3}{2} \, \mathrm{num}(k) & \text{if } k \ne \square \text{ and } v_3(k) \le v_3(\sigma(k)), \\[3pt] \mathrm{num}(k) & \text{if } k = \square \text{ and } v_3(\sigma(k)) < v_3(k), \\[3pt] 3 \, \mathrm{num}(k) & \text{if } k = \square \text{ and } v_3(k) \le v_3(\sigma(k)). \end{cases}
+\end{equation}
+Given $\mathrm{num}(k) \le \tau(k)$ and $\tau(2k) = 2 \tau(k)$: in the first two branches $4 \, \mathrm{num}(2k) \le 6 \, \mathrm{num}(k) \le 6 \tau(k) = 3 \tau(2k)$, giving (1); in the first and third branches $2 \, \mathrm{num}(2k) \le 2 \, \mathrm{num}(k) \le 2 \tau(k) = \tau(2k)$, giving (2); and failure $\mathrm{num}(2k) > \tau(2k)$ can occur only in the fourth branch, where it reads $3 \, \mathrm{num}(k) > 2 \tau(k)$, giving (3).
+\end{proof}
+
+In particular, any counterexample $k > 1$ to $\mathrm{A388269} \setminus \{1\} \subseteq \mathrm{A388277}$ must be an odd perfect square in A388269 whose excess ratio $\tau(k) / \mathrm{num}(k)$ lies in the narrow half-open interval $[1, 3 / 2)$ and which simultaneously satisfies $v_3(k) \le v_3(\sigma(k))$. By contrast, every odd non-square in A388269---including our crystal $k_0$ and every non-square odd multiply perfect number---transfers automatically to A388277, whereas $k_1$ illustrates that the reverse inclusion fails even among non-multiples of $3$.
+
+\section{Quantitative Upper Bound \texorpdfstring{$O(X / \log \log X)$}{O(X / log log X)} and Density Zero}
+
+\subsection{Exact-prime divisibility mechanism}
+
+The arithmetic engine of Theorem 1.6 is the divisibility relation of part (1) (\leanid{prime\_succ\_dvd\_abundancyNum\_mul\_gcd}): whenever a prime $p$ divides $n$ to the exact first power ($p \parallel n$, so $n = m p$ with $m \ge 1$ and $p \nmid m$), the factor $\sigma(p) = p + 1$ of $\sigma(n)$ can be cancelled by $\gcd(n, \sigma(n))$ only through $\gcd(m, p + 1)$.
+
+\begin{proof}[Proof of Theorem 1.6(1)]
+Let $m \ge 1$ and let $p$ be a prime with $p \nmid m$, so $\gcd(m, p) = 1$ and $\sigma(m p) = \sigma(m)(p + 1)$. Set $g = \gcd(m p, \sigma(m p))$, so $\mathrm{num}(m p) g = \sigma(m)(p + 1)$. Because $\gcd(p, p + 1) = 1$, we have $\gcd(m p, p + 1) = \gcd(m, p + 1)$, and hence
+\[
+\sigma(m) \gcd(m, p + 1) = \sigma(m) \gcd(m p, p + 1) = \gcd(\sigma(m) m p, \sigma(m)(p + 1)).
+\]
+Since $g \mid m p \mid \sigma(m) m p$ and $g \mid \sigma(m)(p + 1)$, it follows that $g \mid \sigma(m) \gcd(m, p + 1)$. Writing $\sigma(m) \gcd(m, p + 1) = g t$, we multiply by $\mathrm{num}(m p)$ and substitute $\mathrm{num}(m p) g = \sigma(m)(p + 1)$:
+\[
+\sigma(m) \, \mathrm{num}(m p) \gcd(m, p + 1) = \mathrm{num}(m p) g t = \sigma(m) (p + 1) t.
+\]
+Cancelling $\sigma(m) > 0$ gives $\mathrm{num}(m p) \gcd(m, p + 1) = (p + 1) t$, that is, $p + 1 \mid \mathrm{num}(m p) \gcd(m, p + 1)$.
+\end{proof}
+
+Consequently, if $n \in \mathcal{D}$ has $\tau(n) \le T$ and admits a prime $p \parallel n$, writing $m = n / p$ yields
+\begin{equation}
+\tag{5.1}
+p + 1 \le \mathrm{num}(n) \gcd(m, p + 1) \le \tau(n) \gcd(m, p + 1) \le T \gcd(m, p + 1).
+\end{equation}
+Thus $g = \gcd(m, p + 1)$ is a large divisor of $p + 1$ of index $u = (p + 1) / g \in [1, T]$, forcing $n$ to be divisible by the large product $p g = p (p + 1) / u \ge p^2 / T$ \cite{Erdos1959,Pollack2011,Spiro1985}.
+
+\subsection{Self-contained two-sided Mertens bounds and exact-prime \texorpdfstring{Tur\'an}{Turan}--Kubilius sieve}
+
+To formalize (1.4) cleanly without external analytic-number-theory prerequisites beyond the elementary primorial bound $\prod_{p \le K} p \le 4^K$, Section 8 proves three self-contained ingredients.
+
+\begin{lemma}[Elementary two-sided Mertens estimates \cite{Mertens1874}]
+\leavevmode
+\begin{enumerate}
+\item For every integer $N \ge 2$, $\sum_{p \le N} 1 / p \ge \log \log N - 2$.
+\item For every integer $K \ge 1$, $\sum_{p \le K} (\log p) / p \le \log K + 2$.
+\item For every integer $Y \ge 3$, $\sum_{p \le Y} 1 / p \le \log \log Y + 12$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof]
+Throughout, sums over $p$ run over primes. Elementary telescoping using $\log(1 + x) \le x$ yields $\log N \le \sum_{k=1}^{N} 1 / k \le \log N + 1$ for $N \ge 1$ (\leanid{harmonic\_ge\_log}, \leanid{harmonic\_le\_log\_add\_one}), and $\sum_{k=a+1}^{b} 1 / k^2 \le \sum_{k=a+1}^{b} (1 / (k - 1) - 1 / k) \le 1 / a$ for $a \ge 1$ (\leanid{sum\_inv\_sq\_tail}), in particular $\sum_{p \le N} 1 / p^2 \le 1$.
+
+For (1), finite Euler-product expansion by induction on the prime set gives $\log N \le \sum_{n=1}^{N} 1 / n \le \prod_{p \le N} (1 - 1 / p)^{-1}$. Taking logarithms and applying $-\log(1 - t) \le t / (1 - t) \le t + 2 t^2$ for $0 < t \le 1 / 2$ (valid at $t = 1 / p$ since $p \ge 2$) yields $\log \log N \le \sum_{p \le N} 1 / p + 2 \sum_{p \le N} 1 / p^2 \le \sum_{p \le N} 1 / p + 2$.
+
+For (2), every prime $p \le K$ divides $K!$ with exponent $v_p(K!) \ge \lfloor K / p \rfloor$ (counting multiples of $p$ in $[1, K]$), so $\prod_{p \le K} p^{\lfloor K / p \rfloor} \mid K! \le K^K$. Taking logarithms and applying $K / p - 1 \le \lfloor K / p \rfloor$ together with $\sum_{p \le K} \log p \le K \log 4$ gives $K \sum_{p \le K} (\log p) / p \le K \log K + K \log 4$; dividing by $K$ and noting $\log 4 \le 2$ gives (2).
+
+For (3), set $M = \lfloor \log Y \rfloor + 1 \ge 2$ (so $Y < e^M$ and $M \le 2 \log Y$), $E(m) = \lfloor e^m \rfloor$, and $A(m) = \sum_{p \le Y,\, p \le E(m)} (\log p) / p$. By (2), $A(m) \le \log E(m) + 2 \le m + 2$ for every $m \ge 1$. Splitting $\{p \le Y\}$ at $E(1) = 2$ contributes at most $1 / 2 \le 1$ from $p \le E(1)$, and on each block $E(m) < p \le E(m + 1)$ ($1 \le m \le M - 1$) we have $\log p > m$, so
+\[
+\sum_{p \le Y,\, p > E(1)} \frac{1}{p} \le \sum_{m=1}^{M-1} \frac{A(m + 1) - A(m)}{m} = \frac{A(M)}{M - 1} - A(1) + \sum_{m=2}^{M-1} \frac{A(m)}{m (m - 1)}
+\]
+by Abel summation. Using $A(M) / (M - 1) \le (M + 2) / (M - 1) \le 4$ and $A(m) / (m (m - 1)) \le 1 / (m - 1) + 2 / (m - 1)^2$, the sum over $2 \le m \le M - 1$ is bounded by $(\log M + 1) + 4 \le \log \log Y + \log 2 + 5 \le \log \log Y + 7$. Adding $1 + 4 = 5$ gives $\log \log Y + 12$.
+\end{proof}
+
+\begin{lemma}[Second-moment Tur\'an--Kubilius bound for exact prime divisors \cite{Turan1934}]
+Let $X \ge 1$ and $Y < Z$ be natural numbers, set $\mathcal{P} = \{p \text{ prime} : Y < p \le Z\}$ and $S = \sum_{p \in \mathcal{P}} (1 / p - 1 / p^2)$, and assume $S > 0$. Then
+\begin{equation}
+\tag{5.2}
+|\{n \in [1, X] : \forall p \in \mathcal{P},\; p \not\parallel n\}| \le \frac{X S + |\mathcal{P}|(1 + 2 S + 2 |\mathcal{P}|)}{S^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof]
+For each $p \in \mathcal{P}$, let $I_p(n) \in \{0, 1\}$ be the indicator of $p \parallel n$ (that is, $p \mid n$ and $p^2 \nmid n$), and set $W(n) = \sum_{p \in \mathcal{P}} I_p(n)$. Since $\{n \le X : p^2 \mid n\} \subseteq \{n \le X : p \mid n\}$, we have $\sum_{n=1}^{X} I_p(n) = \lfloor X / p \rfloor - \lfloor X / p^2 \rfloor \in [X \mu_p - 1, X \mu_p + 1]$ where $\mu_p = 1 / p - 1 / p^2 \ge 0$ (\leanid{card\_exact\_prime\_dvd}), giving $\sum_{n=1}^{X} W(n) \ge X S - |\mathcal{P}|$. For distinct primes $p \ne q$ in $\mathcal{P}$, inclusion--exclusion on $B_1 = \{n \le X : p^2 q \mid n\}$ and $B_2 = \{n \le X : p q^2 \mid n\}$ inside $A = \{n \le X : p q \mid n\}$ gives (\leanid{card\_exact\_two\_primes\_le})
+\[
+\sum_{n=1}^{X} I_p(n) I_q(n) = |A| - |B_1| - |B_2| + |B_1 \cap B_2| = \left\lfloor \frac{X}{p q} \right\rfloor - \left\lfloor \frac{X}{p^2 q} \right\rfloor - \left\lfloor \frac{X}{p q^2} \right\rfloor + \left\lfloor \frac{X}{p^2 q^2} \right\rfloor \le X \mu_p \mu_q + 2.
+\]
+Summing over $(p, q) \in \mathcal{P}^2$ (and separating the diagonal $p = q$, where $I_p^2 = I_p$) gives $\sum_{n=1}^{X} W(n)^2 \le X S^2 + X S + |\mathcal{P}| + 2 |\mathcal{P}|^2$. Hence
+\[
+\sum_{n=1}^{X} (W(n) - S)^2 = \sum_{n=1}^{X} W(n)^2 - 2 S \sum_{n=1}^{X} W(n) + X S^2 \le X S + |\mathcal{P}| (1 + 2 S + 2 |\mathcal{P}|).
+\]
+Every $n \in [1, X]$ with no $p \in \mathcal{P}$ satisfying $p \parallel n$ has $W(n) = 0$ and contributes $S^2$ to the left-hand side; dividing by $S^2 > 0$ yields (5.2).
+\end{proof}
+
+\subsection{Three-set decomposition and proof of Theorem 1.6(2)--(3)}
+
+\begin{proof}[Proof of Theorem 1.6(2)--(3)]
+Set $L_0 = e^{60}$ and $X_0 = \max(16, \lceil e^{L_0} \rceil + 1)$. For any integer $X \ge X_0$, put $L = \log X \ge L_0 > 200$ (so $\log L \ge 60$, $\log L \le L / 4$, and $L^6 \le e^{L/5}$) and define the three scale parameters
+\[
+Y = \lfloor L^5 \rfloor, \qquad Z = \lfloor e^{L/5} \rfloor, \qquad T = \lfloor L^2 \rfloor,
+\]
+with prime window $\mathcal{P} = \{p \text{ prime} : Y < p \le Z\}$. By (5.1), every $n \in \mathcal{D} \cap [1, X]$ lies in $B_1 \cup B_2 \cup B_3$, where:
+\begin{itemize}
+\item $B_1 = \{n \in [1, X] : \tau(n) > T\}$. By Dirichlet's elementary bound $\sum_{n=1}^{X} \tau(n) = \sum_{d=1}^{X} \lfloor X / d \rfloor \le X (L + 1) \le 2 X L$ (\leanid{sum\_divisorCount\_le}) and Markov's inequality with $T \ge (2 / 3) L^2$,
+\[
+|B_1| \le \frac{X (L + 1)}{T} \le \frac{3 X}{L}.
+\]
+\item $B_2 = \{n \in [1, X] : \exists p \in \mathcal{P},\; p \parallel n \text{ and } p + 1 \le T \gcd(n / p, p + 1)\}$ (\leanid{abundancyDom\_b2\_bound}). For each $n \in B_2$ and witness $p \in \mathcal{P}$, writing $g = \gcd(n / p, p + 1)$ and $u = (p + 1) / g \in [1, T]$ with $u \mid p + 1$ exhibits $n$ as a multiple of $p ((p + 1) / u)$, so
+\[
+|B_2| \le \sum_{p \in \mathcal{P}} \sum_{\substack{1 \le u \le T \\ u \mid p + 1}} \left\lfloor \frac{X}{p ((p + 1) / u)} \right\rfloor \le \sum_{p \in \mathcal{P}} \frac{X}{p^2} \sum_{u=1}^{T} u \le X T^2 \sum_{p \in \mathcal{P}} \frac{1}{p^2} \le \frac{X L^4}{Y} \le \frac{2 X}{L},
+\]
+\end{itemize}
+  since $\sum_{u=1}^{T} u = T(T + 1) / 2 \le T^2$ (for $T \ge 2$), $\sum_{p > Y} 1 / p^2 \le 1 / Y$, and $Y \ge L^5 / 2$.
+\begin{itemize}
+\item $B_3 = \{n \in [1, X] : \forall p \in \mathcal{P},\; p \not\parallel n\}$. By Lemma 5.1, since $Z \ge e^{L/5} / 2 \ge e^{L/6}$ and $Y \le L^5$, we have $\sum_{p \le Z} 1 / p \ge \log(L / 6) - 2 \ge \log L - 5$ and $\sum_{p \le Y} 1 / p \le \log(5 \log L) + 12 \le (\log L) / 4 + 15$, while $\sum_{p \in \mathcal{P}} 1 / p^2 \le 1$. Thus
+\[
+S = \sum_{p \in \mathcal{P}} \left(\frac{1}{p} - \frac{1}{p^2}\right) \ge \frac{3}{4} \log L - 21 \ge \frac{1}{3} \log L
+\]
+\end{itemize}
+  (as $\log L \ge 60$, so $S \ge 20 > 5$). Moreover $S \le |\mathcal{P}| \le Z \le e^{L/5}$, so $|\mathcal{P}|(1 + 2 S + 2 |\mathcal{P}|) \le 5 e^{2 L / 5} \le 5 X \le X S$. Lemma 5.2 therefore yields
+\[
+|B_3| \le \frac{2 X}{S} \le \frac{6 X}{\log L}.
+\]
+
+Summing the three contributions and using $\log L \le L / 4$ gives
+\begin{equation}
+\tag{5.3}
+D(X) \le |B_1| + |B_2| + |B_3| \le \frac{5 X}{L} + \frac{6 X}{\log L} \le \frac{8 X}{\log \log X} \qquad (X \ge X_0).
+\end{equation}
+Setting $C_0 = \max(8, \log \log X_0) > 0$, we obtain $D(X) \le C_0 X / \log \log X$ for all $X \ge 16$ (using $\log \log X > 0$ for $X \ge 16 > e$ and the trivial bound $D(X) \le X$ for $16 \le X < X_0$). Finally, the injection $k \mapsto 2k$ implies $A(X) \le D(2 X) \le 2 C_0 X / \log \log(2 X) \le 2 C_0 X / \log \log X$ for every $X \ge 16$, so (1.4) holds with $C = 2 C_0$. Dividing (1.4) by $X$ and letting $X \to \infty$ gives $D(X) / X \to 0$ and $A(X) / X \to 0$ by squeezing.
+\end{proof}
+
+\section{Concluding Remarks and Open Questions}
+
+Having refuted Conjecture 1.1 across both residue classes $1$ and $5 \pmod 6$, we highlight three natural problems left open by our results:
+\begin{enumerate}
+\item *Exact minimum of $\mathcal{A} \setminus 3 \mathbb{Z}$.* Our counterexample $k_0 = 13251004376149173877215157354043875$ provides an explicit $35$-digit, $12$-prime upper bound on Karttunen's least non-multiple of $3$ in A388277 \cite{Karttunen2025d}, while Theorem 1.3 and Resta's computation give the lower bounds $k \ge 10^{12}$ and $\omega(k) \ge 2$ (with $\omega(k) \ge 3$ unless $k = p^a q^b$ with $a \ge 3$ and $b \ge 2$). Determining the exact minimum of $\mathcal{A} \setminus 3 \mathbb{Z}$ and the minimum value of $\omega(k)$ over $k \in \mathcal{A} \setminus 3 \mathbb{Z}$ remains an appealing computational and Diophantine challenge.
+\item *Infinitude of $\mathcal{A}$ and of $\mathcal{A} \setminus 3 \mathbb{Z}$.* Theorem 1.2(1) reduces producing further members of $\mathcal{A} \setminus 3 \mathbb{Z}$ to finding primes $q = m d - 1$ dividing spare denominators or extending $\{2, 3\}$-closed crystals, while Theorem 1.4(2) shows that any infinite subset of $\mathcal{A}$ must involve infinitely many primes. Even unconditional infinitude of $\mathcal{A} \setminus 3 \mathbb{Z}$ appears closely tied to prime distributions in cyclotomic sequences.
+\item *True order of magnitude of $D(X)$ and $A(X)$, and odd-square transfer.* Theorem 1.6 establishes $A(X) \le D(2 X) \ll X / \log \log X$, whereas by analogy with Ore harmonic numbers \cite{Kanold1957} and $\tau(n) \mid n$ \cite{Spiro1985} one expects $D(X) = X^{o(1)}$ or a much sharper sub-logarithmic saving. Likewise, by Theorem 1.5, deciding whether $\mathrm{A388269} \setminus \{1\} \subseteq \mathrm{A388277}$ reduces completely to deciding whether there exists an odd square $k = m^2 > 1$ with $v_3(k) \le v_3(\sigma(k))$ and $\mathrm{num}(k) \le \tau(k) < (3 / 2) \mathrm{num}(k)$.
+\end{enumerate}
+
+\section{Formal Verification in Lean 4}
+
+{\raggedright
+The entire development is formalized and mechanically verified in Lean 4 with Mathlib in the single self-contained 5,706-line module \leanid{OeisA388277.lean} under \leanid{namespace OeisA388277}, using five public imports (\leanid{Mathlib.\allowbreak Analysis.\allowbreak SpecialFunctions.\allowbreak Log.\allowbreak Basic}, \leanid{Mathlib.\allowbreak NumberTheory.\allowbreak Primorial}, \leanid{Mathlib.\allowbreak Tactic.\allowbreak IntervalCases}, \leanid{Mathlib.\allowbreak Tactic.\allowbreak NormNum.\allowbreak GCD}, and \leanid{Mathlib.\allowbreak Tactic.\allowbreak NormNum.\allowbreak Prime}). Every exported definition and theorem signature is formulated without proof tactics, all internal auxiliary lemmas are marked \leanid{private}, and every exported theorem compiles under default heartbeat limits with zero warnings under the Mathlib standard linter set and depends strictly on the standard Lean axioms (\leanid{propext}, \leanid{Classical.choice}, and \leanid{Quot.sound}). Table 3 records all twenty-two public declarations in \leanid{OeisA388277} in source order with exact line numbers.\par}
+
+\begin{table}[htbp]
+\centering
+\caption{Public declarations in namespace \texttt{OeisA388277} (\texttt{OeisA388277.lean}).}
+\label{tab:decls}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+Declaration and source line & Mathematical content \\
+\midrule
+\leandecl{divisorCount}{54} & Divisor-counting function $\tau(n)$ (OEIS A000005) \\
+\leandecl{divisorSum}{58} & Sum-of-divisors function $\sigma(n)$ (OEIS A000203) \\
+\leandecl{abundancyNum}{62} & Reduced abundancy numerator $\mathrm{num}(n)$ (OEIS A017665) \\
+\leandecl{abundancyDen}{66} & Reduced abundancy denominator $\mathrm{den}(n)$ (OEIS A017666) \\
+\leandecl{IsAbundancyDom}{71} & Abundancy dominance $n \ge 1 \land \mathrm{num}(n) \le \tau(n)$ (A388268) \\
+\leandecl{IsA388277}{76} & Membership in OEIS A388277: $k$ odd and $\mathrm{num}(2k) \le \tau(2k)$ \\
+\leandecl{crystalMinimal}{82} & Minimal $12$-prime $35$-digit crystal $k_0 \equiv 1 \pmod 6$ \\
+\leandecl{crystalSeparating}{88} & Separating $15$-prime $46$-digit crystal $k_1 \equiv 1 \pmod 6$ \\
+\leandecl{crystalHighExcess}{94} & High-excess $21$-prime $78$-digit crystal $k_2 \equiv 5 \pmod 6$ \\
+\leandecl{abundancyDomCount}{99} & Counting function $D(X) = | \mathcal{D} \cap [1, X] |$ \\
+\leandecl{a388277Count}{103} & Counting function $A(X) = | \mathcal{A} \cap [1, X] |$ \\
+\midrule
+\leandecl{abundancyNum\_rat\_and\_a388277\_iff}{225} & Reduced $\mathbb{Q}$-abundancy and A388277 equivalences \\
+\leandecl{two\_three\_closed\_crystal\_and\_extensions}{606} & Theorem 1.2(1): $\{2, 3\}$-closed crystals and prime extensions \\
+\leandecl{crystal\_counterexamples\_complete}{1170} & Theorem 1.2(2)--(4): $k_0, k_1, k_2$ and five extensions $k_0 q$ \\
+\leandecl{not\_all\_a388277\_dvd\_three}{1261} & Disproof of Conjecture 1.1: $\neg (\forall k \in \mathcal{A},\, 3 \mid k)$ \\
+\leandecl{a388277\_squarefree\_and\_prime\_pow\_iff}{1391} & Theorem 1.3(1): squarefree and $\omega(k) \le 1$ classifications \\
+\leandecl{divisorSum\_prime\_pow\_factorization\_bound}{1994} & Theorem 1.4(1): universal LTE bound on $q^{v_q(\sigma(p^e))}$ \\
+\leandecl{a388277\_three\_dvd\_biprime\_iff}{2793} & Theorem 1.3(2): $\{k \in \mathcal{A} : 3 \mid k,\, \omega(k) = 2\} = \{117, 135\}$ \\
+\leandecl{a388277\_non3\_biprime\_obstructions}{3509} & Theorem 1.3(3): exclusion of $p q^b$, $p^a q$, $p^2 q^b$, and $p^2 q^2$ \\
+\leandecl{abundancyDom\_and\_a388277\_s\_unit\_finite}{3646} & Theorem 1.4(2): $S$-unit finiteness and infinite prime support \\
+\leandecl{odd\_abundancyDom\_doubling\_transfer}{3962} & Theorem 1.5: exact doubling transfer for odd $k \in \mathcal{D}$ \\
+\leandecl{abundancyDom\_and\_a388277\_density\_zero}{5588} & Theorem 1.6: $O(X / \log \log X)$ bound and natural density zero \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Erdos1959}
+P. Erd\H{o}s, \emph{Remarks on number theory II. Some problems on the $\sigma$ function}, Acta Arith. \textbf{5} (1959), no.~2, 171--177, \doi{10.4064/aa-5-2-171-177}.
+
+\bibitem{ErdosPomerance1985}
+P. Erd\H{o}s and C. Pomerance, \emph{On the normal number of prime factors of $\phi(n)$}, Rocky Mountain J. Math. \textbf{15} (1985), no.~2, 343--352, \doi{10.1216/RMJ-1985-15-2-343}.
+
+\bibitem{Kanold1955}
+H.-J. Kanold, \emph{\"Uber mehrfach vollkommene Zahlen}, J. Reine Angew. Math. \textbf{194} (1955), 218--220, \doi{10.1515/crll.1955.194.218}.
+
+\bibitem{Kanold1957}
+H.-J. Kanold, \emph{\"Uber das harmonische Mittel der Teiler einer nat\"urlichen Zahl}, Math. Ann. \textbf{133} (1957), no.~4, 371--374, \doi{10.1007/BF01342887}.
+
+\bibitem{Karttunen2025a}
+A. Karttunen, \emph{Sequence A388268: Numbers $k$ for which A000005$(k) \ge$ A017665$(k)$, where A000005 is the number of divisors function, and A017665 is the numerator of the abundancy ratio, $\sigma(k)/k$}, The On-Line Encyclopedia of Integer Sequences, September 19, 2025, \url{https://oeis.org/A388268}.
+
+\bibitem{Karttunen2025b}
+A. Karttunen, \emph{Sequence A388269: Odd numbers $k$ for which A000005$(k) \ge$ A017665$(k)$, where A000005 is the number of divisors function, and A017665 is the numerator of the abundancy ratio, $\sigma(k)/k$}, The On-Line Encyclopedia of Integer Sequences, September 19, 2025, \url{https://oeis.org/A388269}.
+
+\bibitem{Karttunen2025c}
+A. Karttunen, \emph{Sequence A388270: $a(n) = d(n) \cdot \gcd(n, \sigma(n))$, where $d$ is the number of divisors function (A000005), and $\sigma$ is the sum of divisors}, The On-Line Encyclopedia of Integer Sequences, September 19, 2025, \url{https://oeis.org/A388270}.
+
+\bibitem{Karttunen2025d}
+A. Karttunen, \emph{Sequence A388277: Odd numbers $k$ for which A000005$(2k) \ge$ A017665$(2k)$, where A000005 is the number of divisors function, and A017665 is the numerator of the abundancy ratio, $\sigma(k)/k$}, The On-Line Encyclopedia of Integer Sequences, September 21, 2025 (with conjecture by A. Karttunen, November 30, 2026, and table of $a(n)$ for $1 \le n \le 177$ below $10^{12}$ by G. Resta), \url{https://oeis.org/A388277}.
+
+\bibitem{Laatsch1986}
+R. Laatsch, \emph{Measuring the abundancy of integers}, Math. Mag. \textbf{59} (1986), no.~2, 84--92, \doi{10.1080/0025570X.1986.11977227}.
+
+\bibitem{Mertens1874}
+F. Mertens, \emph{Ein Beitrag zur analytischen Zahlentheorie}, J. Reine Angew. Math. \textbf{78} (1874), 46--62, \doi{10.1515/crll.1874.78.46}.
+
+\bibitem{Ore1948}
+O. Ore, \emph{On the averages of the divisors of a number}, Amer. Math. Monthly \textbf{55} (1948), no.~10, 615--619, \doi{10.1080/00029890.1948.11999315}.
+
+\bibitem{Pollack2011}
+P. Pollack, \emph{On the greatest common divisor of a number and its sum of divisors}, Michigan Math. J. \textbf{60} (2011), no.~1, 199--214, \doi{10.1307/mmj/1301586311}.
+
+\bibitem{SloaneA000005}
+N. J. A. Sloane, \emph{Sequence A000005: $d(n)$ (also called $\tau(n)$ or $\sigma_0(n)$), the number of divisors of $n$}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A000005}.
+
+\bibitem{SloaneA000203}
+N. J. A. Sloane, \emph{Sequence A000203: $a(n) = \sigma(n)$, the sum of the divisors of $n$. Also called $\sigma_1(n)$}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A000203}.
+
+\bibitem{SloaneA017665}
+N. J. A. Sloane, \emph{Sequence A017665: Numerator of sum of reciprocals of divisors of $n$}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A017665}.
+
+\bibitem{SloaneA017666}
+N. J. A. Sloane, \emph{Sequence A017666: Denominator of sum of reciprocals of divisors of $n$}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A017666}.
+
+\bibitem{Spiro1985}
+C. Spiro, \emph{How often is the number of divisors of $n$ a divisor of $n$}, J. Number Theory \textbf{21} (1985), no.~1, 81--100, \doi{10.1016/0022-314X(85)90012-5}.
+
+\bibitem{Turan1934}
+P. Tur\'an, \emph{On a theorem of Hardy and Ramanujan}, J. London Math. Soc. \textbf{9} (1934), no.~4, 274--276, \doi{10.1112/jlms/s1-9.4.274}.
+
+\bibitem{WilsonA009194}
+D. W. Wilson, \emph{Sequence A009194: $a(n) = \gcd(n, \sigma(n))$}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A009194}.
+
+\end{thebibliography}
+
+\end{document}

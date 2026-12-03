@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples, Diophantine Classification, and Quantitative Density Zero for OEIS A388277"
+  description: >-
+    Lean 4 formalization and companion AMS paper (paper/oeis_a388277.tex)
+    disproving the conjecture posed by Antti Karttunen in OEIS entry A388277
+    (sequence authored September 21, 2025; conjecture November 30, 2026) that
+    every odd integer k satisfying tau(2k) >= num(2k)---where tau = A000005 is
+    the number of divisors and num(n) = sigma(n) / gcd(n, sigma(n)) = A017665
+    is the reduced abundancy numerator---is divisible by 3, and establishing
+    the Diophantine and analytic structure of OEIS A388277 and A388268.
+    Constructs {2, 3}-closed cyclotomic abundancy crystals coprime to 6 in both
+    residue classes 1 and 5 mod 6, starting with the 12-prime 35-digit integer
+    k_0 = 13251004376149173877215157354043875 (tau(2 k_0) / num(2 k_0) = 7 / 2,
+    simultaneously in A388269 with tau(k_0) / num(k_0) = 21 / 8), five 13-prime
+    spare-denominator extensions k_0 q (q in {41, 173, 811, 1051, 1217}), an
+    independent 15-prime 46-digit crystal k_1 in A388277 \ A388269, and a
+    21-prime 78-digit crystal k_2 = 5 mod 6 with tau(2 k_2) / num(2 k_2) =
+    245 / 24 > 10. Classifies all squarefree ({3}), prime-power ({3}), and
+    3-divisible biprime ({117, 135}) terms and excludes p q^b, p^a q, and
+    p^2 q^b (5 <= p < q prime), proves the universal valuation bound
+    q^(v_q(sigma(p^e))) <= max(p + 1, p^(q - 1)) (e + 1) and effective S-unit
+    finiteness, characterizes the odd-doubling transfer from A388269 to
+    A388277, and proves the quantitative bound O(X / log log X) and asymptotic
+    natural density zero for both A388268 and A388277.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N37", "11D61", "11N25"]
+
+sources:
+  - title: "Counterexamples, Diophantine Classification, and Quantitative Density Zero for OEIS A388277"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/oeis_a388277.tex"
+    relationship: "other"
+    note: "Original refutation of Antti Karttunen's divisibility-by-3 conjecture for OEIS A388277 via {2, 3}-closed cyclotomic abundancy crystals (k_0, five spare-denominator extensions k_0 q, separating k_1 in A388277 \\ A388269, and high-excess k_2 = 5 mod 6), together with complete squarefree, prime-power, and 3-divisible biprime classifications, non-3 biprime exclusions, universal Lifting-the-Exponent bound and S-unit finiteness, exact odd-doubling transfer from A388269, and self-contained Mertens and Turan-Kubilius O(X / log log X) density-zero proofs; formalized in OeisA388277.lean with 16-page companion AMS paper (paper/oeis_a388277.tex, paper/oeis_a388277.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Entry A388277 in The On-Line Encyclopedia of Integer Sequences"
+    authors:
+      - "Antti Karttunen"
+    type: "website"
+    location: "https://oeis.org/A388277"
+    relationship: "background"
+    note: "Source OEIS entry A388277 (authored September 21, 2025; revision 25, November 30, 2026; with table of a(n) for 1 <= n <= 177 below 10^12 by Giovanni Resta), defining odd numbers k with A000005(2*k) >= A017665(2*k), conjecturing that all terms are multiples of 3 (November 30, 2026), and asking for the least non-multiple of 3 and whether A388269 \\ {1} is a subsequence."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete self-contained proof in OeisA388277 of all eleven exported
+    theorems, including reduced-fraction and characterization identities for
+    abundancyNum and IsA388277, the {2, 3}-closed crystal criterion and prime
+    extension laws, certified counterexamples k_0 (12 primes, 35 digits,
+    1 mod 6, in A388277 and A388269), five 13-prime extensions k_0 q, k_1
+    (15 primes, 46 digits, in A388277 \ A388269), and k_2 (21 primes,
+    78 digits, 5 mod 6, ratio 245 / 24), disproof of (forall k, IsA388277 k ->
+    3 | k), squarefree, prime-power, and 3-divisible biprime classifications,
+    non-3 biprime exclusions, universal prime-power divisor-sum valuation bound
+    and S-unit finiteness, exact odd-doubling transfer, and O(X / log log X)
+    upper bounds and natural density zero for A388268 and A388277.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, cyclotomic crystal search, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from OEIS entry A388277 (sequence September 21, 2025; conjecture November 30, 2026); formalized directly over five Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the {2, 3}-closed cyclotomic counterexample crystals and proved the Diophantine classification, S-unit finiteness, odd-doubling transfer, and O(X / log log X) density-zero theorems, formalized OeisA388277.lean, and prepared paper/oeis_a388277.tex."
+
+fidelity:
+  divergences: >-
+    None. The definitions divisorCount (A000005), divisorSum (A000203),
+    abundancyNum (A017665), abundancyDen (A017666), IsAbundancyDom (A388268),
+    and IsA388277 (Odd k and abundancyNum (2 * k) <= divisorCount (2 * k))
+    encode the OEIS definitions directly without proof tactics, with
+    abundancyNum_rat_and_a388277_iff verifying exact agreement with the reduced
+    rational numerator of sigma(n) / n and all equivalent formulations in OEIS
+    A388277, and not_all_a388277_dvd_three disproving the literal conjecture
+    forall k : N, IsA388277 k -> 3 | k.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel, leanchecker, and comparator across all eleven exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), independent arithmetic verification of all counterexample crystals and extensions, verbatim fidelity check against OEIS A388277, and programmatic declaration-level alignment check against paper/oeis_a388277.tex."
+
+alignment:
+  namespace: "OeisA388277"
+  statements:
+    - source: "Section 2.1 (paper/oeis_a388277.tex); reduced rational abundancy identity and OEIS A388277 characterizations"
+      lean: "OeisA388277.abundancyNum_rat_and_a388277_iff"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves that abundancyNum n and abundancyDen n equal the reduced numerator and denominator of (sigma(n) : Q) / n and establishes the equivalent multiplicative and doubled characterizations of IsA388277."
+    - source: "Theorem 1.2(1) and Section 2.2 (paper/oeis_a388277.tex); {2, 3}-closed abundancy crystal criterion and prime extension laws"
+      lean: "OeisA388277.two_three_closed_crystal_and_extensions"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves exact closed forms for num(k) and num(2k) on {2, 3}-closed odd integers coprime to 6 together with {2, 3}-smooth and spare-denominator prime extension laws."
+    - source: "Theorem 1.2(2)-(4) (paper/oeis_a388277.tex); explicit counterexample crystals k_0, k_1, k_2 and five extensions k_0 q"
+      lean: "OeisA388277.crystal_counterexamples_complete"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Certifies all invariants of crystalMinimal (k_0, 12 primes, 1 mod 6, in A388277 and A388269), five 13-prime extensions k_0 q (q in {41, 173, 811, 1051, 1217}), crystalSeparating (k_1, 15 primes, in A388277 \\ A388269), and crystalHighExcess (k_2, 21 primes, 5 mod 6, ratio 245 / 24)."
+    - source: "Theorem 1.2(2) (paper/oeis_a388277.tex); disproof of Conjecture 1.1 (OEIS A388277)"
+      lean: "OeisA388277.not_all_a388277_dvd_three"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves not (forall k : N, IsA388277 k -> 3 | k), refuting Karttunen's conjecture that every term of OEIS A388277 is divisible by 3."
+    - source: "Theorem 1.3(1) (paper/oeis_a388277.tex); classification of squarefree and prime-power terms of OEIS A388277"
+      lean: "OeisA388277.a388277_squarefree_and_prime_pow_iff"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves that k = 3 is the unique squarefree term and unique term with at most one prime factor in OEIS A388277."
+    - source: "Theorem 1.4(1) (paper/oeis_a388277.tex); universal Lifting-the-Exponent valuation bound on sigma(p^e)"
+      lean: "OeisA388277.divisorSum_prime_pow_factorization_bound"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves q^(v_q(sigma(p^e))) <= max(p + 1, p^(q - 1)) * (e + 1) for all distinct primes p != q and all e >= 0."
+    - source: "Theorem 1.3(2) (paper/oeis_a388277.tex); classification of 3-divisible biprimes in OEIS A388277"
+      lean: "OeisA388277.a388277_three_dvd_biprime_iff"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves that a natural number k lies in OEIS A388277 with 3 | k and omega(k) = 2 if and only if k in {117, 135}."
+    - source: "Theorem 1.3(3) (paper/oeis_a388277.tex); non-3-divisible biprime exclusions for OEIS A388277"
+      lean: "OeisA388277.a388277_non3_biprime_obstructions"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves that for all primes 5 <= p < q and all a, b >= 1, none of p q^b, p^a q, p^2 q^b, or p^2 q^2 belongs to OEIS A388277."
+    - source: "Theorem 1.4(2) (paper/oeis_a388277.tex); S-unit finiteness for OEIS A388268 and A388277"
+      lean: "OeisA388277.abundancyDom_and_a388277_s_unit_finite"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves that for every finite set S, only finitely many terms of A388268 or A388277 have prime factors contained in S, so every infinite subset of A388277 involves infinitely many primes."
+    - source: "Theorem 1.5 (paper/oeis_a388277.tex); exact odd-doubling transfer from OEIS A388269 to A388277"
+      lean: "OeisA388277.odd_abundancyDom_doubling_transfer"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves that every odd non-square k in A388269 and every odd k in A388269 with v_3(sigma(k)) < v_3(k) lies in A388277, and characterizes non-transfer by odd squares with v_3(k) <= v_3(sigma(k)) and 2 tau(k) < 3 num(k)."
+    - source: "Theorem 1.6 (paper/oeis_a388277.tex); O(X / log log X) quantitative upper bound and natural density zero"
+      lean: "OeisA388277.abundancyDom_and_a388277_density_zero"
+      module: "OeisA388277"
+      status: "proved"
+      note: "Proves the exact-prime divisibility p + 1 | num(m p) gcd(m, p + 1), the bound D(X), A(X) <= C X / log log X for all X >= 16, and asymptotic natural density zero for both A388268 and A388277."
